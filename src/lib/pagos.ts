@@ -1,14 +1,15 @@
-// Cobro automático: un solo lugar con los enlaces de pago de cada producto.
+// Cobro en línea: un solo lugar con los enlaces de pago de cada producto (links de pago de Fintoc, https://pay.fintoc.com/plink_…).
 //
-// Cómo se usa: se crea el producto en la pasarela (Flow, según el plan en privado/professional/plan-v0.1.md) y se pega
-// aquí su enlace. Mientras un enlace esté vacío, el botón de ese producto no cambia: sigue mostrando el aviso de
+// Cómo se usa: en el panel de Fintoc (Pagos › Payment links) se crea un link REUTILIZABLE por producto, con el monto de abajo
+// y, en «Add metadata», la clave `producto` con el id de este archivo (p. ej. producto = guia-verificar-un-metodo): la app
+// reconoce el pago por esa clave (consensuslab-sheets, ServicioPagosFintoc). Después se pega aquí su enlace. Mientras un enlace esté vacío, el botón de ese producto no cambia: sigue mostrando el aviso de
 // «disponible pronto» o la compra por correo. Cuando se pega el enlace y se publica, el botón pasa a «Pagar» solo.
 // Nada de esto contiene claves secretas: los enlaces de pago son públicos por diseño.
 //
 // Lo que NO vive aquí (va en la app, porque necesita claves y base de datos): confirmar el pago (webhook), emitir
 // la boleta, entregar la guía y activar el derecho anual de Professional. Ver privado/sitio/plan-pagos.md.
 
-export type ProductoPago = 'professional-anual' | 'guia-verificar-un-metodo' | 'guia-el-control-se-salio';
+export type ProductoPago = 'professional-anual' | 'guia-verificar-un-metodo' | 'guia-el-control-se-salio' | 'essential-base';
 
 export interface DatosPago {
   /** Nombre que verá quien paga (el mismo que se escribe al crear el enlace en la pasarela). */
@@ -23,6 +24,8 @@ export const PAGOS: Record<ProductoPago, DatosPago> = {
   'professional-anual': { nombre: 'ConsensusLab Professional · anualidad', precio: 23900, enlace: '' },
   'guia-verificar-un-metodo': { nombre: 'Guía: verifica un método cuantitativo', precio: 2900, enlace: '' },
   'guia-el-control-se-salio': { nombre: 'Guía: el control se salió', precio: 2900, enlace: '' },
+  // Essential Base: los demás planes se cotizan.
+  'essential-base': { nombre: 'ConsensusLab Essential Base · anualidad', precio: 199900, enlace: '' },
 };
 
 /** Enlace de pago del producto, o undefined si aún no está creado (o no es una dirección https). */
