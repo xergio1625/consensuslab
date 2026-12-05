@@ -475,6 +475,12 @@ Y lo que **no** hace: no detecta sesgo, no dice si el método es exacto, no reem
 
 **¿Por qué mi CV de rutina es mayor que el del fabricante?** Casi seguro porque el del fabricante es de repetibilidad (una corrida) y el tuyo es intralaboratorio. Para comparar de verdad, usa el procedimiento de verificación con el límite superior ([guía](/guias/verifica-un-metodo-sin-perder-una-semana/)).
 
+**Mi CV es 20 %, ¿mis datos son confiables?** El número solo no lo dice. Un CV de 20 % puede ser normal en un examen o nivel muy bajo y inaceptable en otro; lo que decide es si, junto con el sesgo, el error total queda dentro del ETa, y cuántos datos hay detrás (sección 4).
+
+**¿Cómo calculo un CV global de un examen con varios niveles de control?** No lo promedies ni apliques un solo CV a todos los niveles: cada nivel tiene el suyo. Dentro de un nivel, combina los segmentos por varianzas con los grados de libertad (sección 6.2).
+
+**¿Se puede calcular el CV de un resultado cualitativo?** No. El CV es la DE dividida por la media y necesita una variable numérica con cero real; un positivo o negativo no la tiene (error 7).
+
 **¿Uso 1,65, 1,96 o 2?** El que corresponda al criterio con que se fijó tu ETa, y déjalo escrito. Si usas el 1,65, di que es una cola y que supone sesgo.
 
 ## Lista de verificación

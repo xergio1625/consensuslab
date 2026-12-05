@@ -396,9 +396,9 @@ export const SEO_CALCULADORAS: Partial<Record<IdCalculadora, { titulo: string; d
       'Calcula la actividad enzimática en U/L y µkat/L desde la velocidad de cambio de absorbancia, el coeficiente de extinción y los volúmenes. Gratis y con la fórmula.',
   },
   'levey-jennings': {
-    titulo: 'Gráfico de Levey-Jennings con reglas de Westgard',
+    titulo: 'Gráfico de Levey-Jennings online con reglas de Westgard',
     descripcion:
-      'Pega los resultados de tu control y obtén el gráfico de Levey-Jennings con límites de ±1, 2 y 3 DE y las violaciones de Westgard marcadas. Gratis, en tu navegador.',
+      'Gráfica de Levey-Jennings online: pega una columna desde Excel y obtén los límites de ±1, 2 y 3 DE con las reglas de Westgard marcadas. Gratis, en tu navegador.',
   },
   'error-total-y-sigma': {
     titulo: 'Error total y métrica sigma: calculadora con reglas de Westgard',
@@ -421,9 +421,9 @@ export const SEO_CALCULADORAS: Partial<Record<IdCalculadora, { titulo: string; d
       'Calcula la mediana, el percentil 90 y el porcentaje dentro de tu meta de los tiempos de respuesta (TAT) del laboratorio. Gratis: pegas los minutos y nada sale de tu navegador.',
   },
   'centrifuga-g-rpm': {
-    titulo: 'Convertir rpm a g (y g a rpm) de una centrífuga: calculadora',
+    titulo: 'De rpm a g y de g a rpm en una centrífuga: calculadora',
     descripcion:
-      'Convierte rpm a fuerza centrífuga relativa (× g) y al revés según el radio del rotor, con las rpm para las fuerzas más usadas. Gratis y en tu navegador.',
+      'Convierte rpm a fuerza g (fuerza centrífuga relativa) y g a rpm según el radio del rotor, con las rpm de las fuerzas más usadas. Gratis y en tu navegador.',
   },
   'delta-check': {
     titulo: 'Delta check: cómo calcular el cambio entre dos resultados',
@@ -506,9 +506,9 @@ export const SEO_CALCULADORAS: Partial<Record<IdCalculadora, { titulo: string; d
       'Calcula diluciones con C1·V1 = C2·V2, diluciones seriadas y cuánto pesar o medir para una solución molar, % p/v, % v/v o mg/mL. Gratis.',
   },
   'dilucion-de-hipoclorito': {
-    titulo: 'Dilución de hipoclorito y desinfectantes en ppm: calculadora',
+    titulo: 'Dilución de hipoclorito en ppm: cuánto producto y agua',
     descripcion:
-      'Del porcentaje de tu producto a la concentración de uso en ppm: cuánto producto y cuánta agua por cada volumen que quieres preparar. Gratis.',
+      'Dilución de hipoclorito y desinfectantes: del porcentaje de tu producto a ppm, con cuánto producto y cuánta agua por cada volumen a preparar. Gratis.',
   },
   'costo-por-determinacion': {
     titulo: 'Costo por determinación en el laboratorio: calculadora',

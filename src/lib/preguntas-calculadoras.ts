@@ -171,6 +171,14 @@ export const RESPUESTAS: Partial<Record<IdCalculadora, Respuestas>> = {
         p: '¿Qué hago con un resultado de control rechazado?',
         r: 'No se borra: se investiga, se corrige la causa y se deja constancia según el plan de calidad del laboratorio.',
       },
+      {
+        p: '¿Puedo hacer el gráfico con dos niveles de control?',
+        r: 'Esta calculadora evalúa un solo nivel a la vez: se hace un gráfico por nivel. Las reglas que cruzan niveles (2-2s o R-4s entre dos controles de la misma corrida) necesitan los dos niveles juntos.',
+      },
+      {
+        p: '¿Puedo pegar los datos desde Excel?',
+        r: 'Sí: puedes pegar una columna desde una planilla, del resultado más antiguo al más reciente, de un solo nivel, lote y analizador.',
+      },
     ],
   },
 
@@ -193,6 +201,44 @@ export const RESPUESTAS: Partial<Record<IdCalculadora, Respuestas>> = {
       {
         p: '¿Un sesgo aceptable puede ser un problema?',
         r: 'Sí: un sesgo que se repite en varias rondas, aunque sea aceptable, es una señal de error sistemático.',
+      },
+    ],
+  },
+
+  'centrifuga-g-rpm': {
+    respuesta:
+      'La fuerza centrífuga relativa (× g) es 1,118 × 10⁻⁵ × radio (cm) × rpm². Para pasar de g a rpm se despeja: rpm = √(fuerza g / (1,118 × 10⁻⁵ × radio (cm))). Hace falta el radio del rotor.',
+    preguntas: [
+      {
+        p: '¿Cómo se pasa de rpm a g?',
+        r: 'Fuerza g = 1,118 × 10⁻⁵ × radio (cm) × rpm². El radio es el del rotor de tu centrífuga.',
+      },
+      {
+        p: '¿Cómo se pasa de g a rpm?',
+        r: 'rpm = √(fuerza g / (1,118 × 10⁻⁵ × radio (cm))).',
+      },
+      {
+        p: '¿Por qué no puedo convertir rpm a g sin el radio?',
+        r: 'Porque la fuerza g depende de las rpm y del radio: con las mismas rpm, un rotor más grande da más fuerza g.',
+      },
+    ],
+  },
+
+  'dilucion-de-hipoclorito': {
+    respuesta:
+      'Un 1 % de cloro activo equivale a 10.000 ppm (mg/L). Con el porcentaje de tu producto y la concentración de uso en ppm, la calculadora entrega cuánto producto y cuánta agua usar por cada volumen que quieres preparar.',
+    preguntas: [
+      {
+        p: '¿Cuántos ppm son un 1 % de cloro?',
+        r: '1 % de cloro activo = 10.000 ppm (mg/L).',
+      },
+      {
+        p: '¿Cómo calculo cuánto hipoclorito necesito para una concentración en ppm?',
+        r: 'Pasa el porcentaje de tu producto a ppm y aplica C1 · V1 = C2 · V2. La calculadora lo hace por ti: ingresas el porcentaje del producto, los ppm que quieres y el volumen a preparar.',
+      },
+      {
+        p: '¿Sirve para otros desinfectantes además del hipoclorito?',
+        r: 'Sí, para los que se declaran en porcentaje y se usan diluidos: ingresa el porcentaje de tu producto y la concentración de uso.',
       },
     ],
   },
