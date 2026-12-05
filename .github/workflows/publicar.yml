@@ -50,3 +50,19 @@ jobs:
       - name: Publicar en GitHub Pages
         id: despliegue
         uses: actions/deploy-pages@v5
+
+  avisar-buscadores:
+    needs: publicar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v7
+      - name: Preparar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Compilar para leer el sitemap
+        run: npm ci && npm run build
+      - name: Avisar a Bing y otros buscadores (IndexNow)
+        continue-on-error: true
+        run: node tools/indexnow.mjs dist
