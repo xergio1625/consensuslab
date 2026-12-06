@@ -879,6 +879,7 @@ img, svg { max-width: 100%; }
 .demo-franja-cuerpo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .demo-franja-sola { grid-template-columns: 1fr; max-width: 720px; }
 .demo-texto h2 { margin-top: 0; }
+.micro-confianza { margin: 6px 0 0; font-size: .82rem; color: var(--c-texto-suave); }
 .form-demo { display: grid; gap: 12px; }
 .demo-nota { margin: 0; font-size: .85rem; }
 .demo-caja h2 { margin-top: 0; }
