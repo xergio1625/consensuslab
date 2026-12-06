@@ -1236,7 +1236,7 @@ img, svg { max-width: 100%; }
 }
 @media (max-width: 760px) {
   .portada-compacta { padding: 18px 0 22px; }
-  .portada-compacta .portada-lema { display: none; }
+  .portada-compacta .portada-lema { margin-top: 8px; font-size: .94rem; line-height: 1.4; }
   .portada-compacta .portada-cabeza { margin-bottom: 14px; }
   .portada-compacta .puertas { gap: 12px; }
   .portada-compacta .puerta { padding: 14px 46px 14px 16px; gap: 3px; transition: transform var(--dur-1) var(--ease-out); }
