@@ -7,7 +7,7 @@ import FondoPortada from '../componentes/FondoPortada.astro';
 import { obtenerCatalogo, obtenerOpinion, obtenerPrompts } from '../lib/datos';
 import { formatoFecha, url } from '../lib/rutas';
 import { CALCULADORAS } from '../lib/calculadoras';
-import { CORREO_CONTACTO, LINKEDIN_PERFIL, MESES_PRUEBA_PROFESSIONAL, PRECIO_PROFESSIONAL_TEXTO } from '../lib/sitio';
+import { CORREO_CONTACTO, LINKEDIN_PERFIL, MESES_PRUEBA_PROFESSIONAL } from '../lib/sitio';
 
 const catalogo = await obtenerCatalogo();
 const totalHerramientas = catalogo.reduce((n, { herramientas }) => n + herramientas.length, 0);
@@ -59,62 +59,37 @@ const ultimos = (await obtenerOpinion()).slice(0, 3);
           <p class="antetitulo">Laboratorio clínico</p>
           <h1>Criterio y gestión para el laboratorio clínico</h1>
         </div>
-        <p class="portada-lema">
-          Dos formas de hacerlo mejor, según desde dónde trabajas. Hecho por un tecnólogo médico, sin conflicto de interés:
-          no vendemos controles, analizadores, equipos ni reactivos.
-        </p>
+        <p class="portada-lema">Hecho por un tecnólogo médico. No vendemos controles ni equipos.</p>
       </div>
 
       <div class="puertas" id="puertas">
         <article class="puerta puerta-destacada">
           <p class="antetitulo">Soy profesional de laboratorio</p>
           <h2><a href={url('professional/')}>ConsensusLab Professional</a></h2>
-          <p class="puerta-corto">Rondas de criterio con gráficas de control y certificado verificable.</p>
-          <p class="puerta-largo">
-            Pon a prueba tu criterio en rondas de control externo: decides frente a una gráfica de control, ves la
-            respuesta experta y comparas, de forma anónima, con el resto del grupo.
-          </p>
-          <ul class="puerta-largo">
-            <li>Rondas con fechas fijas, como un control externo de laboratorio</li>
-            <li>Certificado de participación que se puede verificar</li>
-            <li>Una sola cuenta: te acompaña si cambias de trabajo</li>
-          </ul>
-          <p class="puerta-precio">{PRECIO_PROFESSIONAL_TEXTO} al año, IVA incluido · {MESES_PRUEBA_PROFESSIONAL} meses gratis</p>
+          <p class="puerta-corto">Rondas de criterio con gráficas de control y certificado verificable. {MESES_PRUEBA_PROFESSIONAL} meses gratis.</p>
           <div class="acciones-portada">
             <a class="boton boton-primario" href={url('professional/')}>Conocer Professional</a>
-            <a class="boton boton-secundario" href={url('guias/')}>Ver las guías</a>
           </div>
         </article>
 
         <article class="puerta">
           <p class="antetitulo">Dirijo o gestiono un laboratorio</p>
           <h2><a href={url('para-laboratorios/')}>ConsensusLab para laboratorios</a></h2>
-          <p class="puerta-corto">Gestión y control de calidad: tu plan de calidad, cumplido en cada turno.</p>
-          <p class="puerta-largo">
-            Lleva tu plan de calidad al trabajo de cada turno y mira si se cumple: Essential para la gestión del
-            laboratorio y ConsensusLab QC para el control de calidad.
-          </p>
-          <ul class="puerta-largo">
-            <li>Prueba gratis 15 días con los datos reales de tu laboratorio</li>
-            <li>Essential, ConsensusLab QC o los dos juntos</li>
-            <li>Cada plan incluye hasta 5 cuentas de Professional para tu equipo</li>
-          </ul>
-          <p class="puerta-precio">Planes anuales para tu laboratorio</p>
+          <p class="puerta-corto">Tu plan de calidad, cumplido en cada turno. Prueba gratis 15 días, sin tarjeta.</p>
           <div class="acciones-portada">
             <a class="boton boton-primario" href={url('para-laboratorios/')}>Ver para laboratorios</a>
-            <a class="boton boton-secundario" href={url('diagnostico/')}>Haz el diagnóstico</a>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="cifras" aria-label="El sitio en cifras">
-    <div class="contenedor cifras-fila">
-      <p><strong data-count={totalHerramientas}>{totalHerramientas}</strong> herramientas de gestión</p>
-      <p><strong data-count={CALCULADORAS.length}>{CALCULADORAS.length}</strong> calculadoras gratuitas</p>
-      <p><strong data-count={totalPrompts}>{totalPrompts}</strong> prompts de IA</p>
-      <p><strong>0</strong> datos de pacientes</p>
+  <section class="cifras" aria-label="Por qué confiar">
+    <div class="contenedor cifras-fila confianza-fila">
+      <p>Independiente de proveedores</p>
+      <p>Sin datos de pacientes</p>
+      <p>Datos en Santiago</p>
+      <p>Sin tarjeta para probar</p>
     </div>
   </section>
 
@@ -123,49 +98,29 @@ const ultimos = (await obtenerOpinion()).slice(0, 3);
       <div class="seccion-cabeza">
         <div>
           <p class="antetitulo">Gratis, sin crear cuenta</p>
-          <h2>Para empezar hoy</h2>
+          <h2>Empieza hoy</h2>
         </div>
       </div>
       <div class="rejilla">
         <article class="tarjeta">
           <h3><a href={url('calculadoras/')}>Calculadoras</a></h3>
-          <p>{CALCULADORAS.length} calculadoras de calidad, estadística de control, costos y trabajo en el banco. Funcionan en tu navegador.</p>
-        </article>
-        <article class="tarjeta">
-          <h3><a href={url('herramientas/')}>Herramientas de gestión</a></h3>
-          <p>{totalHerramientas} planillas y fichas para continuidad, insumos, personal y calidad del laboratorio.</p>
+          <p>{CALCULADORAS.length} calculadoras de calidad, estadística y costos. Funcionan en tu navegador.</p>
         </article>
         <article class="tarjeta">
           <h3><a href={url('diagnostico/')}>Diagnóstico de tu laboratorio</a></h3>
-          <p>12 preguntas, 10 minutos y sin cuenta: ¿tu plan de calidad se cumple igual en cada turno?</p>
-        </article>
-        <article class="tarjeta">
-          <h3><a href={url('prompts/')}>Prompts de IA</a></h3>
-          <p>{totalPrompts} instrucciones listas para copiar en tu asistente de IA, sin datos de pacientes.</p>
+          <p>12 preguntas, 10 minutos: ¿tu plan de calidad se cumple igual en cada turno?</p>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="seccion seccion-alt">
-    <div class="contenedor">
-      <div class="franja-qc">
-        <div>
-          <p class="antetitulo">Próximamente</p>
-          <h2>ConsensusLab Accreditation</h2>
-          <p>
-            Ordenar la evidencia para la acreditación de tu laboratorio, a partir de las características obligatorias del
-            estándar. Deja tu correo y te avisamos primero.
-          </p>
-        </div>
-        <a class="boton" href={url('accreditation/')}>Ver y sumarme a la lista</a>
-      </div>
+      <p class="enlaces-extra">
+        También: <a href={url('herramientas/')}>herramientas de gestión</a> ({totalHerramientas}) ·
+        <a href={url('prompts/')}>prompts de IA</a> ({totalPrompts}) · <a href={url('guias/')}>guías</a>
+      </p>
     </div>
   </section>
 
   {
     ultimos.length > 0 && (
-      <section class="seccion">
+      <section class="seccion seccion-alt">
         <div class="contenedor">
           <div class="seccion-cabeza">
             <div>
@@ -181,7 +136,6 @@ const ultimos = (await obtenerOpinion()).slice(0, 3);
                   <time datetime={a.data.fecha.toISOString().slice(0, 10)}>{formatoFecha(a.data.fecha)}</time>
                 </div>
                 <h3><a href={url(`opinion/${a.id}/`)}>{a.data.titulo}</a></h3>
-                <p>{a.data.resumen}</p>
               </article>
             ))}
           </div>
@@ -190,19 +144,8 @@ const ultimos = (await obtenerOpinion()).slice(0, 3);
     )
   }
 
-  <section class="seccion seccion-alt">
-    <div class="contenedor">
-      <div class="independencia">
-        <div>
-          <p class="antetitulo">Independencia</p>
-          <h2>Sin conflicto de interés</h2>
-          <p>
-            Un software que vende controles de calidad no es neutro frente a esos controles. ConsensusLab no vende controles,
-            analizadores, equipos ni reactivos, y no cobra comisiones de proveedores: ninguna decisión te empuja hacia una marca.
-          </p>
-        </div>
-        <a class="boton" href={url('acerca/')}>Quién lo prepara</a>
-      </div>
-    </div>
-  </section>
+  <p class="contenedor linea-accreditation">
+    Próximamente: <strong>ConsensusLab Accreditation</strong>, para ordenar la evidencia de tu acreditación.{' '}
+    <a href={url('accreditation/')}>Súmate a la lista</a>
+  </p>
 </Base>
