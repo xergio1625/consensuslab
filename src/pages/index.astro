@@ -4,6 +4,7 @@
 // van debajo. La propuesta completa para laboratorios vive en /para-laboratorios/.
 import Base from '../plantillas/Base.astro';
 import FondoPortada from '../componentes/FondoPortada.astro';
+import DibujoEquipo from '../componentes/DibujoEquipo.astro';
 import { obtenerCatalogo, obtenerOpinion, obtenerPrompts } from '../lib/datos';
 import { formatoFecha, url } from '../lib/rutas';
 import { CALCULADORAS } from '../lib/calculadoras';
@@ -93,7 +94,8 @@ const ultimos = (await obtenerOpinion()).slice(0, 3);
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion con-dibujo">
+    <DibujoEquipo equipo="eq08" />
     <div class="contenedor">
       <div class="seccion-cabeza">
         <div>

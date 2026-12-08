@@ -1,0 +1,31 @@
+---
+// Dibujo de un equipo de laboratorio que se traza línea por línea detrás del texto, más abajo en la página. Empieza a trazarse recién cuando la sección entra en pantalla (lo dispara Movimiento.astro).
+// No se usa sobre bloques que ya tienen su propia animación (las portadas).
+// Los contornos vienen de src/lib/equipos/*.json (generados con privado/sitio/fondo-analizadores/vectorizar.py a partir de dibujos genéricos, sin marcas).
+// Primero se dibujan los contornos de lado a lado y al final el trazo se rellena. Con «Reducir animaciones» aparece terminado y quieto.
+import eq04 from '../lib/equipos/eq04.json';
+import eq08 from '../lib/equipos/eq08.json';
+
+interface Props { equipo: 'eq04' | 'eq08'; }
+const { equipo } = Astro.props;
+const datos = { eq04, eq08 }[equipo];
+
+// Orden de dibujo: de un extremo al otro (y un poco de arriba abajo). Las duraciones varían para que parezca trazado a mano.
+const orden = datos.paths.map((d) => {
+  const m = d.match(/^M([\d.]+) ([\d.]+)/)!;
+  return { d, k: Number(m[1]) + Number(m[2]) * 0.35 };
+});
+const ks = orden.map((o) => o.k);
+const min = Math.min(...ks), max = Math.max(...ks);
+const trazos = orden.map((o, i) => {
+  let t = (o.k - min) / (max - min);
+  return { d: o.d, retraso: (0.35 + t * 2.4).toFixed(2), dur: (1.1 + ((i * 37) % 10) / 11).toFixed(2) };
+});
+---
+
+<div class="dibujo-equipo" style={`aspect-ratio:${datos.w}/${datos.h}`} aria-hidden="true">
+  <svg viewBox={`0 0 ${datos.w} ${datos.h}`} focusable="false">
+    {trazos.map((t) => <path class="de-hilo" d={t.d} pathLength="1" style={`--d:${t.retraso}s;--t:${t.dur}s`} />)}
+    <path class="de-relleno" d={datos.paths.join('')} />
+  </svg>
+</div>

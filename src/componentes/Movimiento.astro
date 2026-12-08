@@ -52,6 +52,18 @@
       }, { passive: true });
     }
 
+    // ── Dibujos de equipo: se trazan recién cuando la sección llega a pantalla ──
+    var dibujos = $$('.dibujo-equipo');
+    if (dibujos.length) {
+      if (!('IntersectionObserver' in window)) { dibujos.forEach(function (d) { d.classList.add('visto'); }); }
+      else {
+        var ioD = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target._dibujo.classList.add('visto'); ioD.unobserve(e.target); } });
+        }, { threshold: 0.3 });
+        dibujos.forEach(function (d) { d.parentElement._dibujo = d; ioD.observe(d.parentElement); });
+      }
+    }
+
     // ── Cifras que suben hasta su valor ──
     var nf = new Intl.NumberFormat('es-CL');
     var cifras = $$('[data-count]');

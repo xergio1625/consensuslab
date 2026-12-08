@@ -3,6 +3,7 @@
 // Mientras PROFESSIONAL_ABIERTO sea false, los botones llevan a la lista de espera (formulario de novedades del pie).
 import Base from '../../plantillas/Base.astro';
 import FondoPortada from '../../componentes/FondoPortada.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import { url } from '../../lib/rutas';
 import {
   MESES_PRUEBA_PROFESSIONAL,
@@ -220,7 +221,8 @@ const preguntas = [
     </div>
   </section>
 
-  <section class="seccion" id="como">
+  <section class="seccion con-dibujo" id="como">
+    <DibujoEquipo equipo="eq04" />
     <div class="contenedor">
       <div class="seccion-cabeza">
         <div>

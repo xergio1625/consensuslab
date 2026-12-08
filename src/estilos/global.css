@@ -1292,3 +1292,21 @@ img, svg { max-width: 100%; }
 .confianza-fila p { font-size: .92rem; text-align: center; }
 .enlaces-extra { margin: 18px 0 0; color: var(--c-texto-suave); font-size: .95rem; }
 .linea-accreditation { margin-top: 28px; margin-bottom: 36px; text-align: center; color: var(--c-texto-suave); font-size: .95rem; }
+
+/* ─── Dibujo de equipo que se traza detrás del texto, en secciones sin otra animación; empieza al entrar en pantalla (25 %) ─── */
+.con-dibujo { position: relative; overflow: hidden; isolation: isolate; --velo: var(--c-fondo); }
+.con-dibujo.seccion-alt { --velo: var(--c-panel-alt); }
+.dibujo-equipo { position: absolute; z-index: -1; top: 50%; right: -3%; height: 120%; max-width: 90vw; transform: translateY(-50%); opacity: var(--de-op, .42); pointer-events: none; }
+.dibujo-equipo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* Velo: el texto siempre gana; se aclara el lado donde hay texto */
+.dibujo-equipo::after { content: ""; position: absolute; inset: -10% -6%; background: linear-gradient(90deg, var(--velo) 0%, transparent 55%); }
+/* Estado base = dibujo terminado; así con «Reducir animaciones» queda completo y quieto */
+.de-hilo { fill: none; stroke: var(--c-enlace); stroke-width: var(--de-trazo, 1.5); stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: de-trazar var(--t, 1.6s) var(--ease-in-out) var(--d, 0s) backwards; }
+.de-relleno { fill: var(--c-enlace); fill-rule: evenodd; fill-opacity: .9; stroke: none; animation: de-rellenar 1.4s ease 3.2s backwards; }
+@keyframes de-trazar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes de-rellenar { from { fill-opacity: 0; } to { fill-opacity: .9; } }
+/* Con JavaScript, el trazo espera (invisible) hasta que la sección entra en pantalla */
+.js .dibujo-equipo:not(.visto) .de-hilo, .js .dibujo-equipo:not(.visto) .de-relleno { animation-play-state: paused; }
+/* Misma intensidad en claro y oscuro (42 %); en celular 30 % */
+@media (max-width: 760px) { .dibujo-equipo { --de-op: .3; height: auto; width: 120vw; max-width: none; opacity: var(--de-op); }
+  .dibujo-equipo::after { background: color-mix(in srgb, var(--velo) 55%, transparent); } }
