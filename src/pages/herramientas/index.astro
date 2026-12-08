@@ -3,6 +3,7 @@
 // Sin JavaScript se ve el catálogo completo; con JavaScript se puede filtrar.
 // Los filtros se reflejan en la dirección (?q=…&grupo=…&etiqueta=…) para poder compartirlos.
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import TarjetaHerramienta from '../../componentes/TarjetaHerramienta.astro';
 import PedirDemo from '../../componentes/PedirDemo.astro';
 import { obtenerCatalogo } from '../../lib/datos';
@@ -18,6 +19,8 @@ const etiquetas = [...new Set(catalogo.flatMap((c) => c.herramientas.flatMap((h)
   seccion="herramientas"
   descripcion="Catálogo de herramientas de gestión para laboratorio clínico: continuidad, insumos, personal, calidad, usuarios, administración y bioseguridad."
 >
+  <DibujoEquipo equipo="eq06" arriba="640px" lado="der" />
+  <DibujoEquipo equipo="eq02" arriba="1900px" lado="izq" />
   <div class="contenedor seccion">
     <h1>Herramientas</h1>
     <p class="texto-suave">

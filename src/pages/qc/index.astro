@@ -2,6 +2,7 @@
 // Sección del software ConsensusLab QC (absorbe el sitio consensus-qc-site).
 import Base from '../../plantillas/Base.astro';
 import FondoPortada from '../../componentes/FondoPortada.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import TarjetaHerramienta from '../../componentes/TarjetaHerramienta.astro';
 import EspacioVideo from '../../componentes/EspacioVideo.astro';
 import Capturas from '../../componentes/Capturas.astro';
@@ -64,7 +65,8 @@ const modulos = [
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion con-dibujo">
+    <DibujoEquipo equipo="eq06" />
     <div class="contenedor">
       {VIDEOS['consensus-qc'] ? (
         <EspacioVideo titulo="ConsensusLab QC en funcionamiento" texto="Recorrido por la versión web de ConsensusLab QC." {...VIDEOS['consensus-qc']} />
@@ -107,7 +109,8 @@ const modulos = [
 
   {
     relacionadas.length > 0 && (
-      <section class="seccion seccion-alt">
+      <section class="seccion seccion-alt con-dibujo">
+        <DibujoEquipo equipo="eq02" />
         <div class="contenedor">
           <h2>Herramientas del catálogo que cubre ConsensusLab QC</h2>
           <p class="texto-suave">

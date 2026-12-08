@@ -4,6 +4,7 @@ import { LINKEDIN_PERFIL } from '../../lib/sitio';
 // importa desde aquí (medium.com/p/import) y queda con «Originally published at…» y enlace canónico a esta URL.
 import { render } from 'astro:content';
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import PedirDemo from '../../componentes/PedirDemo.astro';
 import { enSitio, obtenerGuias, obtenerOpinion } from '../../lib/datos';
 import { GUIAS_RELACIONADAS } from '../../lib/guias-relacionadas';
@@ -51,6 +52,7 @@ const minutos = Math.max(1, Math.round(palabras / 220));
     migasLd(Astro.site, [['Opinión', 'opinion/'], [a.titulo, `opinion/${articulo.id}/`]]),
   ]}
 >
+  <DibujoEquipo equipo="eq09" arriba="1000px" lado="der" />
   <div class="contenedor">
     <nav class="migas" aria-label="Ruta de navegación">
       <ol>

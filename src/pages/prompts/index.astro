@@ -2,6 +2,7 @@
 // Prompts de IA para el laboratorio, agrupados por categoría, con buscador.
 // Sin JavaScript se ve la lista completa; con JavaScript se puede filtrar (?q=…&categoria=…).
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import TarjetaPrompt from '../../componentes/TarjetaPrompt.astro';
 import { obtenerPrompts } from '../../lib/datos';
 import { CATEGORIAS_PROMPT } from '../../lib/rutas';
@@ -17,6 +18,8 @@ const categorias = (Object.keys(CATEGORIAS_PROMPT) as (keyof typeof CATEGORIAS_P
   seccion="prompts"
   descripcion="Prompts de IA listos para copiar, pensados para la gestión del laboratorio clínico: procedimientos, calidad, control de calidad, equipo y comunicación."
 >
+  <DibujoEquipo equipo="eq10" arriba="560px" lado="izq" />
+  <DibujoEquipo equipo="eq03" arriba="1800px" lado="der" />
   <div class="contenedor seccion">
     <h1>Prompts de IA para el laboratorio</h1>
     <p class="texto-suave intro-prompts">

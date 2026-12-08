@@ -5,6 +5,7 @@
 // GUIAS_A_LA_VENTA (sitio.ts) controla si ya se pueden pedir o solo dejar el correo para que avisemos.
 // Con un enlace de pago creado en src/lib/pagos.ts, la guía se compra en línea; sin enlace, se pide por correo.
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import { obtenerGuias } from '../../lib/datos';
 import { GUIAS_PAGO } from '../../lib/guias_pago';
 import { formatoFecha, url } from '../../lib/rutas';
@@ -44,6 +45,7 @@ const pedido = (titulo: string) =>
     },
   ]}
 >
+  <DibujoEquipo equipo="eq07" arriba="620px" lado="izq" />
   <div class="contenedor seccion">
     <div class="seccion-cabeza">
       <div>

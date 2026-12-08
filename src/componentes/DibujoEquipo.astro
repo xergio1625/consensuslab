@@ -1,14 +1,23 @@
 ---
-// Dibujo de un equipo de laboratorio que se traza línea por línea detrás del texto, más abajo en la página. Empieza a trazarse recién cuando la sección entra en pantalla (lo dispara Movimiento.astro).
+// Dibujo de un equipo de laboratorio que se traza línea por línea detrás del texto, más abajo en la página.
+// Empieza a trazarse recién cuando el dibujo entra en pantalla (lo dispara Movimiento.astro).
 // No se usa sobre bloques que ya tienen su propia animación (las portadas).
 // Los contornos vienen de src/lib/equipos/*.json (generados con privado/sitio/fondo-analizadores/vectorizar.py a partir de dibujos genéricos, sin marcas).
 // Primero se dibujan los contornos de lado a lado y al final el trazo se rellena. Con «Reducir animaciones» aparece terminado y quieto.
-import eq04 from '../lib/equipos/eq04.json';
-import eq08 from '../lib/equipos/eq08.json';
+//
+// Dos formas de usarlo:
+//  · dentro de una <section class="con-dibujo">: ocupa el alto de la sección (sin `arriba`);
+//  · como primer hijo del contenido de una página: `arriba="560px"` lo ubica a esa distancia desde el inicio de <main>,
+//    `lado` elige el borde (der/izq). Sirve para páginas cuyo contenido no está dividido en secciones.
+const equipos = import.meta.glob<{ w: number; h: number; paths: string[] }>('../lib/equipos/*.json', { eager: true, import: 'default' });
 
-interface Props { equipo: 'eq04' | 'eq08'; }
-const { equipo } = Astro.props;
-const datos = { eq04, eq08 }[equipo];
+interface Props {
+  equipo: 'eq01' | 'eq02' | 'eq03' | 'eq04' | 'eq05' | 'eq06' | 'eq07' | 'eq08' | 'eq09' | 'eq10';
+  arriba?: string;
+  lado?: 'der' | 'izq';
+}
+const { equipo, arriba, lado = 'der' } = Astro.props;
+const datos = equipos[`../lib/equipos/${equipo}.json`];
 
 // Orden de dibujo: de un extremo al otro (y un poco de arriba abajo). Las duraciones varían para que parezca trazado a mano.
 const orden = datos.paths.map((d) => {
@@ -19,11 +28,13 @@ const ks = orden.map((o) => o.k);
 const min = Math.min(...ks), max = Math.max(...ks);
 const trazos = orden.map((o, i) => {
   let t = (o.k - min) / (max - min);
+  if (lado === 'izq') t = 1 - t;
   return { d: o.d, retraso: (0.35 + t * 2.4).toFixed(2), dur: (1.1 + ((i * 37) % 10) / 11).toFixed(2) };
 });
+const estilo = `aspect-ratio:${datos.w}/${datos.h}` + (arriba ? `;--arriba:${arriba}` : '');
 ---
 
-<div class="dibujo-equipo" style={`aspect-ratio:${datos.w}/${datos.h}`} aria-hidden="true">
+<div class:list={['dibujo-equipo', lado === 'izq' && 'dibujo-izq', arriba && 'dibujo-pagina']} style={estilo} aria-hidden="true">
   <svg viewBox={`0 0 ${datos.w} ${datos.h}`} focusable="false">
     {trazos.map((t) => <path class="de-hilo" d={t.d} pathLength="1" style={`--d:${t.retraso}s;--t:${t.dur}s`} />)}
     <path class="de-relleno" d={datos.paths.join('')} />

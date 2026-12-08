@@ -59,8 +59,8 @@
       else {
         var ioD = new IntersectionObserver(function (es) {
           es.forEach(function (e) { if (e.isIntersecting) { e.target._dibujo.classList.add('visto'); ioD.unobserve(e.target); } });
-        }, { threshold: 0.3 });
-        dibujos.forEach(function (d) { d.parentElement._dibujo = d; ioD.observe(d.parentElement); });
+        }, { threshold: 0.2 });
+        dibujos.forEach(function (d) { d._dibujo = d; ioD.observe(d); });
       }
     }
 

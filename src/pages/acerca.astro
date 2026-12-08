@@ -1,6 +1,7 @@
 ---
 // Acerca de ConsensusLab.
 import Base from '../plantillas/Base.astro';
+import DibujoEquipo from '../componentes/DibujoEquipo.astro';
 import { url } from '../lib/rutas';
 import { CALCULADORAS } from '../lib/calculadoras';
 import { obtenerHerramientas, obtenerOpinion, obtenerPrompts } from '../lib/datos';
@@ -32,6 +33,7 @@ const persona = {
   descripcion="ConsensusLab lo prepara Sergio Inostroza, tecnólogo médico con más de 12 años de experiencia en laboratorio clínico: calculadoras, guías y software de calidad y gestión."
   datos={[persona]}
 >
+  <DibujoEquipo equipo="eq04" arriba="560px" lado="izq" />
   <div class="contenedor">
     <article class="prosa">
       <h1>Acerca de ConsensusLab</h1>

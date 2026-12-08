@@ -1,6 +1,7 @@
 ---
 // Índice de calculadoras de calidad.
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import IconoFamilia from '../../componentes/IconoFamilia.astro';
 import PedirDemo from '../../componentes/PedirDemo.astro';
 import { CALCULADORAS, FAMILIAS, GRUPOS_ESTADISTICA } from '../../lib/calculadoras';
@@ -31,6 +32,8 @@ import { url } from '../../lib/rutas';
     },
   ]}
 >
+  <DibujoEquipo equipo="eq05" arriba="560px" lado="der" />
+  <DibujoEquipo equipo="eq07" arriba="1900px" lado="izq" />
   <div class="contenedor seccion">
     <h1>Calculadoras</h1>
     <p class="texto-suave intro-prompts">

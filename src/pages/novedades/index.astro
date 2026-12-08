@@ -2,6 +2,7 @@
 // Novedades: registro de lo que cambia en la plataforma, el sitio y la empresa. Las entradas viven en
 // contenido/novedades/ (una por cambio) y son las que enlaza el correo a los suscriptores.
 import Base from '../../plantillas/Base.astro';
+import DibujoEquipo from '../../componentes/DibujoEquipo.astro';
 import { LINEAS_NOVEDADES, obtenerNovedades } from '../../lib/datos';
 import { formatoFecha, url } from '../../lib/rutas';
 
@@ -13,6 +14,7 @@ const entradas = await obtenerNovedades();
   seccion="novedades"
   descripcion="Qué cambió en ConsensusLab: mejoras de la plataforma, guías y herramientas nuevas, y novedades de la empresa."
 >
+  <DibujoEquipo equipo="eq01" arriba="520px" lado="der" />
   <div class="contenedor seccion">
     <div class="seccion-cabeza">
       <div>

@@ -3,6 +3,7 @@
 // La portada ahora ofrece dos puertas: profesionales (Professional) y laboratorios (esta página).
 import Base from '../plantillas/Base.astro';
 import FondoPortada from '../componentes/FondoPortada.astro';
+import DibujoEquipo from '../componentes/DibujoEquipo.astro';
 import TarjetaHerramienta from '../componentes/TarjetaHerramienta.astro';
 import TarjetaPrompt from '../componentes/TarjetaPrompt.astro';
 import EspacioVideo from '../componentes/EspacioVideo.astro';
@@ -103,11 +104,12 @@ const pasos = [
     </div>
   </section>
 
-  <section class="seccion">
+  <section class="seccion con-dibujo">
     <div class="contenedor">
       <div class="seccion-cabeza">
         <div>
           <p class="antetitulo">El problema</p>
+    <DibujoEquipo equipo="eq07" />
           <h2>El laboratorio no trabaja con una sola decisión</h2>
         </div>
       </div>
