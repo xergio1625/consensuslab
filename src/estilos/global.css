@@ -1311,7 +1311,7 @@ img, svg { max-width: 100%; }
 @media (max-width: 760px) { .dibujo-equipo { --de-op: .4; height: auto; width: 120vw; max-width: none; opacity: var(--de-op); }
   .dibujo-equipo::after { background: color-mix(in srgb, var(--velo) 35%, transparent); } }
 /* Variante para páginas sin secciones: el dibujo cuelga de <main> a la distancia `--arriba`, en el borde der o izq */
-main:has(> .dibujo-equipo) { position: relative; overflow: clip; isolation: isolate; --velo: var(--c-fondo); }
+main:has(> .dibujo-equipo), main:has(> .velo-burdeo) { position: relative; overflow: clip; isolation: isolate; --velo: var(--c-fondo); }
 .dibujo-pagina { top: var(--arriba, 560px); height: 440px; transform: none; }
 .dibujo-izq { right: auto; left: -3%; }
 .dibujo-izq::after { background: linear-gradient(270deg, var(--velo) 0%, transparent 55%); }
@@ -1323,3 +1323,7 @@ main:has(> .dibujo-equipo) { position: relative; overflow: clip; isolation: isol
 @media (max-width: 760px) { .dibujo-pagina { height: auto; } .dibujo-izq { left: -30vw; } .dibujo-pagina:not(.dibujo-izq) { right: -30vw; } }
 /* En celular las secciones con dibujo son muy altas (tarjetas apiladas): el dibujo se ancla arriba, junto al título, y no al centro, donde quedaría tapado */
 @media (max-width: 760px) { .con-dibujo > .dibujo-equipo { top: 12px; transform: none; } }
+/* Difuminado burdeo que acompaña toda la página (de arriba hasta donde empieza el pie con la suscripción) */
+.velo-burdeo { position: absolute; inset: 0; z-index: -1; pointer-events: none; --tono: rgba(109, 15, 43, .13); background: linear-gradient(90deg, var(--tono) 0%, color-mix(in srgb, var(--tono) 40%, transparent) 38%, transparent 72%); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); }
+:root[data-theme="dark"] .velo-burdeo { --tono: rgba(138, 26, 60, .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .velo-burdeo { --tono: rgba(138, 26, 60, .3); } }
