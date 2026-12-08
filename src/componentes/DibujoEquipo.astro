@@ -12,16 +12,19 @@
 const equipos = import.meta.glob<{ w: number; h: number; paths: string[] }>('../lib/equipos/*.json', { eager: true, import: 'default' });
 
 interface Props {
-  equipo: 'eq01' | 'eq02' | 'eq03' | 'eq04' | 'eq05' | 'eq06' | 'eq07' | 'eq08' | 'eq09' | 'eq10';
+  /** Nombre del archivo en src/lib/equipos (sin .json): eq01…eq10 son equipos genéricos; el resto son escenas por sección. */
+  equipo: string;
   arriba?: string;
   lado?: 'der' | 'izq';
+  /** Opacidad (0–1) si la escena es muy densa para el texto que tiene encima; por defecto la del sitio (.42). */
+  intensidad?: number;
 }
-const { equipo, arriba, lado = 'der' } = Astro.props;
+const { equipo, arriba, lado = 'der', intensidad } = Astro.props;
 const datos = equipos[`../lib/equipos/${equipo}.json`];
 
 // Orden de dibujo: de un extremo al otro (y un poco de arriba abajo). Las duraciones varían para que parezca trazado a mano.
 const orden = datos.paths.map((d) => {
-  const m = d.match(/^M([\d.]+) ([\d.]+)/)!;
+  const m = d.match(/^M(-?[\d.]+) (-?[\d.]+)/)!;
   return { d, k: Number(m[1]) + Number(m[2]) * 0.35 };
 });
 const ks = orden.map((o) => o.k);
@@ -31,7 +34,7 @@ const trazos = orden.map((o, i) => {
   if (lado === 'izq') t = 1 - t;
   return { d: o.d, retraso: (0.35 + t * 2.4).toFixed(2), dur: (1.1 + ((i * 37) % 10) / 11).toFixed(2) };
 });
-const estilo = `aspect-ratio:${datos.w}/${datos.h}` + (arriba ? `;--arriba:${arriba}` : '');
+const estilo = `aspect-ratio:${datos.w}/${datos.h}` + (arriba ? `;--arriba:${arriba}` : '') + (intensidad ? `;--de-op:${intensidad}` : '');
 ---
 
 <div class:list={['dibujo-equipo', lado === 'izq' && 'dibujo-izq', arriba && 'dibujo-pagina']} style={estilo} aria-hidden="true">
