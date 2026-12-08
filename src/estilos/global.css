@@ -1308,8 +1308,8 @@ img, svg { max-width: 100%; }
 /* Con JavaScript, el trazo espera (invisible) hasta que la sección entra en pantalla */
 .js .dibujo-equipo:not(.visto) .de-hilo, .js .dibujo-equipo:not(.visto) .de-relleno { animation-play-state: paused; }
 /* Misma intensidad en claro y oscuro (42 %); en celular 30 % */
-@media (max-width: 760px) { .dibujo-equipo { --de-op: .3; height: auto; width: 120vw; max-width: none; opacity: var(--de-op); }
-  .dibujo-equipo::after { background: color-mix(in srgb, var(--velo) 55%, transparent); } }
+@media (max-width: 760px) { .dibujo-equipo { --de-op: .4; height: auto; width: 120vw; max-width: none; opacity: var(--de-op); }
+  .dibujo-equipo::after { background: color-mix(in srgb, var(--velo) 35%, transparent); } }
 /* Variante para páginas sin secciones: el dibujo cuelga de <main> a la distancia `--arriba`, en el borde der o izq */
 main:has(> .dibujo-equipo) { position: relative; overflow: clip; isolation: isolate; --velo: var(--c-fondo); }
 .dibujo-pagina { top: var(--arriba, 560px); height: 440px; transform: none; }
@@ -1321,3 +1321,5 @@ main:has(> .dibujo-equipo) { position: relative; overflow: clip; isolation: isol
 .dibujo-pagina::after { background: linear-gradient(90deg, var(--velo) 0%, var(--velo) 12%, transparent 58%); }
 .dibujo-pagina.dibujo-izq::after { background: linear-gradient(270deg, var(--velo) 0%, var(--velo) 12%, transparent 58%); }
 @media (max-width: 760px) { .dibujo-pagina { height: auto; } .dibujo-izq { left: -30vw; } .dibujo-pagina:not(.dibujo-izq) { right: -30vw; } }
+/* En celular las secciones con dibujo son muy altas (tarjetas apiladas): el dibujo se ancla arriba, junto al título, y no al centro, donde quedaría tapado */
+@media (max-width: 760px) { .con-dibujo > .dibujo-equipo { top: 12px; transform: none; } }
