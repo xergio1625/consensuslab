@@ -1,22 +1,39 @@
 ---
 // Medición del sitio, sin cookies ni identificadores (por eso no pide consentimiento):
 // 1) Cloudflare Web Analytics: visitas agregadas.
-// 2) Clics en los enlaces que llevan `data-evento` (prueba gratis, planilla, producto, propuesta…): el navegador avisa a la propia app
-//    (POST /clic) solo el nombre del evento y la página/destino (`data-destino`). No se envía correo, IP, identificador ni cookie, y se
-//    respeta «No rastrear» (DNT) y Global Privacy Control. Se ve en la pestaña Uso del admin. Google Analytics se retiró el 14-11-2026.
+// 2) Clics en los enlaces que llevan `data-evento` (prueba gratis, planilla, producto, propuesta, informe impreso…): el navegador avisa a la
+//    propia app (POST /clic) solo el nombre del evento y la página/destino (`data-destino`). No se envía correo, IP, identificador ni
+//    cookie, y se respeta «No rastrear» (DNT) y Global Privacy Control. Se ve en la pestaña Uso del admin.
+// Excluir mis propias visitas: abrir una vez `https://consensuslab.cl/?no-medir=1` en ese navegador (queda una marca en el propio
+// navegador, no en un servidor); `?no-medir=0` la quita. Google Analytics se retiró el 14-11-2026.
 import { CF_BEACON_TOKEN, URL_APP } from '../lib/sitio';
 ---
 
-{CF_BEACON_TOKEN && (
-  <script is:inline type="module" defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>
-)}
-<script is:inline define:vars={{ destino: URL_APP + 'clic' }}>
-  document.addEventListener('click', function (ev) {
-    var a = ev.target && ev.target.closest ? ev.target.closest('[data-evento]') : null;
-    if (!a) return;
-    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+<script is:inline define:vars={{ destino: URL_APP + 'clic', token: CF_BEACON_TOKEN }}>
+  (function () {
+    var CLAVE = 'consensuslab-no-medir';
     try {
-      navigator.sendBeacon(destino, JSON.stringify({ e: a.getAttribute('data-evento'), d: a.getAttribute('data-destino') || '' }));
-    } catch (x) { /* la medición nunca debe afectar la página */ }
-  }, true);
+      var p = new URLSearchParams(location.search).get('no-medir');
+      if (p === '1') localStorage.setItem(CLAVE, '1');
+      else if (p === '0') localStorage.removeItem(CLAVE);
+    } catch (x) { /* sin almacenamiento */ }
+    var excluido = false;
+    try { excluido = localStorage.getItem(CLAVE) === '1'; } catch (x) { /* sin almacenamiento */ }
+    if (excluido) return;
+    if (token) {
+      var s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+      document.head.appendChild(s);
+    }
+    document.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('[data-evento]') : null;
+      if (!a) return;
+      if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+      try {
+        navigator.sendBeacon(destino, JSON.stringify({ e: a.getAttribute('data-evento'), d: a.getAttribute('data-destino') || '' }));
+      } catch (x) { /* la medición nunca debe afectar la página */ }
+    }, true);
+  })();
 </script>

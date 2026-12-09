@@ -10,6 +10,7 @@ const opciones = [
   ['si', 'Sí'],
   ['aveces', 'A veces'],
   ['no', 'No'],
+  ['na', 'No aplica'],
 ];
 ---
 
@@ -96,6 +97,7 @@ const opciones = [
       </form>
 
       <section id="diag-resultado" class="diag-resultado" hidden aria-labelledby="diag-resultado-titulo">
+        <p class="solo-impresion informe-fecha">Autoevaluación del laboratorio · generada el <span id="diag-fecha"></span></p>
         <h2 id="diag-resultado-titulo" tabindex="-1">Tu resultado</h2>
         <p id="diag-resumen"></p>
         <div class="diag-tarjetas" id="diag-tarjetas"></div>
@@ -104,8 +106,8 @@ const opciones = [
           <h3>Plan que te convendría: <span id="diag-plan-nombre"></span></h3>
           <p id="diag-plan-motivo"></p>
           <p>
-            <a class="boton boton-primario" id="diag-prueba" href={URL_REGISTRO}>Probar 15 días gratis</a>
-            <a class="boton boton-secundario" id="diag-plan-enlace" href={url('planes/laboratorios/')}>Ver este plan</a>
+            <a class="boton boton-primario" id="diag-prueba" href={URL_REGISTRO} data-evento="cta_prueba_gratis" data-destino="diagnostico">Probar 15 días gratis</a>
+            <a class="boton boton-secundario" id="diag-plan-enlace" href={url('planes/laboratorios/')} data-evento="cta_producto" data-destino="diagnostico>plan">Ver este plan</a>
           </p>
         </div>
 
@@ -122,7 +124,12 @@ const opciones = [
         <h3>Tres cosas que puedes hacer esta semana</h3>
         <ol id="diag-acciones"></ol>
         <p class="texto-suave">Son gratuitas y no necesitan la app.</p>
-        <p class="diag-imprimir"><button type="button" class="boton boton-secundario" id="diag-imprimir">Imprimir o guardar en PDF</button></p>
+        <p class="diag-imprimir"><button type="button" class="boton boton-secundario" id="diag-imprimir" data-evento="informe_impreso" data-destino="diagnostico">Imprimir o guardar en PDF</button></p>
+
+        <footer class="solo-impresion informe-pie">
+          <p><strong>Generado con ConsensusLab</strong> · Herramientas independientes para el laboratorio clínico · consensuslab.cl/diagnostico/?utm_source=informe&amp;utm_medium=pdf&amp;utm_campaign=diagnostico</p>
+          <p>Autoevaluación orientativa de gestión, no validada: no es una certificación, auditoría ni aprobación oficial. Las áreas marcadas «No aplica» no suman ni se evalúan.</p>
+        </footer>
 
         <div class="caja diag-contacto" id="diag-contacto">
           <h3>¿Quieres que te ayude a partir?</h3>
@@ -166,6 +173,7 @@ const opciones = [
   let resumenParaEnvio = '';
 
   const respuestaDe = (nombre: string) => (form.elements.namedItem(nombre) as RadioNodeList).value as keyof typeof PUNTOS | '';
+  const puntosDe = (n: string): number | null => PUNTOS[respuestaDe(n) as keyof typeof PUNTOS];
   const contestadas = () => BLOQUES.flatMap((b) => b.preguntas.map((_, i) => `${b.id}${i}`)).filter((n) => respuestaDe(n) !== '').length;
 
   form.addEventListener('change', () => {
@@ -185,20 +193,28 @@ const opciones = [
       (document.querySelector(`[data-pregunta="${faltan[0]}"]`) as HTMLElement).scrollIntoView({ block: 'center', behavior: 'smooth' });
       return;
     }
-    const respuestas: Record<string, number[]> = {};
-    for (const b of BLOQUES) respuestas[b.id] = b.preguntas.map((_, i) => PUNTOS[respuestaDe(`${b.id}${i}`) as keyof typeof PUNTOS]);
+    const respuestas: Record<string, (number | null)[]> = {};
+    for (const b of BLOQUES) respuestas[b.id] = b.preguntas.map((_, i) => puntosDe(`${b.id}${i}`));
     const contexto = {
       usuarios: (form.elements.namedItem('usuarios') as HTMLSelectElement).value,
       sedes: (form.elements.namedItem('sedes') as HTMLSelectElement).value,
     };
     const cargo = (form.elements.namedItem('cargo') as HTMLSelectElement).value;
     const r = evaluar(respuestas, contexto);
+    if (!r.plan) {
+      error.hidden = false;
+      error.textContent = 'Todas tus respuestas fueron «No aplica»: responde al menos una pregunta que aplique a tu laboratorio.';
+      return;
+    }
     const plan = PLANES[r.plan as keyof typeof PLANES];
 
-    $('diag-resumen').textContent =
-      r.cuantosDebiles === 0
+    const sinEvaluar = r.bloques.filter((b) => !b.evaluada).map((b) => b.titulo);
+    const parte = r.cuantosDebiles === 0 ? 'tu base es sólida' : `${r.cuantosDebiles === 1 ? 'hay un área' : `hay ${r.cuantosDebiles} áreas`} con espacio para mejorar`;
+    $('diag-resumen').textContent = r.completo
+      ? r.cuantosDebiles === 0
         ? `Sumaste ${r.total} de 24 puntos: tu base es sólida. Aun así, te mostramos por dónde seguir.`
-        : `Sumaste ${r.total} de 24 puntos. ${r.cuantosDebiles === 1 ? 'Hay un área' : `Hay ${r.cuantosDebiles} áreas`} con espacio para mejorar.`;
+        : `Sumaste ${r.total} de 24 puntos. ${r.cuantosDebiles === 1 ? 'Hay un área' : `Hay ${r.cuantosDebiles} áreas`} con espacio para mejorar.`
+      : `No mostramos un puntaje global porque ${sinEvaluar.length === 1 ? 'un área quedó' : `${sinEvaluar.length} áreas quedaron`} sin evaluar (${sinEvaluar.join(', ')}). En lo que sí evaluaste, ${parte}.`;
 
     const tarjetas = $('diag-tarjetas');
     tarjetas.replaceChildren(
@@ -209,10 +225,10 @@ const opciones = [
         t.textContent = b.titulo;
         const p = document.createElement('span');
         p.className = 'diag-puntaje';
-        p.textContent = `${b.puntaje} de 6`;
+        p.textContent = b.evaluada ? `${b.puntaje} de 6` : '—';
         const s = document.createElement('span');
         s.className = 'diag-etiqueta';
-        s.textContent = etiqueta[b.semaforo as keyof typeof etiqueta];
+        s.textContent = b.evaluada ? etiqueta[b.semaforo as keyof typeof etiqueta] : 'No evaluada';
         d.append(t, p, s);
         return d;
       }),
@@ -236,9 +252,10 @@ const opciones = [
 
     resumenParaEnvio =
       'Diagnóstico inicial: pide una conversación de 30 minutos. ' +
-      r.bloques.map((b) => `${b.titulo} ${b.puntaje}/6`).join('; ') +
+      r.bloques.map((b) => `${b.titulo} ${b.evaluada ? b.puntaje + '/6' : 'no evaluada'}`).join('; ') +
       `. Plan sugerido: ${plan.nombre}. Cargo: ${cargos[cargo] ?? 'no indicado'}. Personas que registran: ${contexto.usuarios}. Sedes: ${contexto.sedes}.`;
 
+    $('diag-fecha').textContent = new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
     resultado.hidden = false;
     $('diag-resultado-titulo').focus();
     resultado.scrollIntoView({ behavior: 'smooth', block: 'start' });

@@ -1107,6 +1107,7 @@ img, svg { max-width: 100%; }
 .diag-amarillo .diag-etiqueta { color: var(--c-prep); }
 .diag-rojo { border-left-color: var(--c-error); }
 .diag-rojo .diag-etiqueta { color: var(--c-error); }
+.diag-sin_datos { border-left-color: var(--c-borde); opacity: .75; }
 .diag-plan { margin: 0 0 22px; }
 .diag-plan .boton { margin: 4px 8px 4px 0; }
 .diag-contacto { margin-top: 24px; }
@@ -1327,3 +1328,24 @@ main:has(> .dibujo-equipo), main:has(> .velo-burdeo) { position: relative; overf
 .velo-burdeo { position: absolute; inset: 0; z-index: -1; pointer-events: none; --tono: rgba(109, 15, 43, .13); background: linear-gradient(90deg, var(--tono) 0%, color-mix(in srgb, var(--tono) 40%, transparent) 38%, transparent 72%); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); }
 :root[data-theme="dark"] .velo-burdeo { --tono: rgba(138, 26, 60, .3); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .velo-burdeo { --tono: rgba(138, 26, 60, .3); } }
+
+/* ── Informe imprimible de las calculadoras (resultado + atribución) ─────────────────────────── */
+.solo-impresion { display: none; }
+.informe-accion { margin: 0 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+@media print {
+  .solo-impresion { display: block; }
+  .informe-cabeza { margin: 0 0 12px; border-bottom: 2px solid #000; padding-bottom: 8px; }
+  .informe-cabeza img { display: block; margin-bottom: 6px; }
+  .informe-titulo { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .informe-fecha { margin: 2px 0 0; font-size: .85rem; }
+  .informe-pie { margin-top: 20px; padding-top: 8px; border-top: 1px solid #000; font-size: .8rem; line-height: 1.4; break-inside: avoid; }
+  .informe-pie p { margin: 0 0 4px; }
+  body:has(.informe-cabeza) .migas, body:has(.informe-cabeza) .ficha-lateral, body:has(.informe-cabeza) .puente,
+  body:has(.informe-cabeza) .faq, body:has(.informe-cabeza) .calc-explicacion, body:has(.informe-cabeza) .aviso,
+  body:has(.informe-cabeza) .ficha-cabeza, body:has(.informe-cabeza) .sin-imprimir, body:has(.informe-cabeza) .cabecera,
+  body:has(.informe-cabeza) .pie, body:has(.informe-cabeza) .boletin { display: none !important; }
+  body:has(.informe-cabeza) .ficha { display: block; }
+  body:has(.informe-cabeza) textarea { field-sizing: content; height: auto; resize: none; }
+  body:has(.informe-cabeza) .calc-resultado { border: 0; padding: 0; background: none; box-shadow: none; }
+  body:has(.informe-cabeza) { background: #fff; color: #000; }
+}

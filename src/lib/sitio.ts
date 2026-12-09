@@ -56,6 +56,13 @@ export const MEDIUM_PERFIL = 'https://medium.com/@xergio.1625';
 /** Perfil de LinkedIn de la persona autora (se usa como `sameAs` en los datos estructurados). */
 export const LINKEDIN_PERFIL = 'https://www.linkedin.com/in/sergio-inostroza-riffo-409964123';
 
+/**
+ * Logotipo para el encabezado de los informes impresos (ruta bajo public/, p. ej. 'marca/consensuslab-logotipo-fondo-blanco.png').
+ * Vacío = el informe sale sin logotipo, solo con la atribución en texto. El logotipo vigente (con su eslogan) se trabaja fuera de
+ * este repositorio: copia aquí el archivo maestro aprobado, sin modificarlo, y pon su ruta.
+ */
+export const LOGO_IMPRESION = '';
+
 // Analítica: solo Cloudflare Web Analytics (CF_BEACON_TOKEN), sin cookies. Google Analytics y Google Ads se retiraron el 14-11-2026.
 
 /**

@@ -62,3 +62,29 @@ test('tres acciones, empezando por el bloque más débil', () => {
 test('las rutas de las acciones son rutas internas con barra final', () => {
   for (const b of BLOQUES) for (const a of b.acciones) assert.match(a.ruta, /^[a-z-]+\/[a-z0-9-]+\/$/);
 });
+
+test('«No aplica» no suma ni cuenta en el máximo: el bloque se expresa sobre las preguntas que aplican', () => {
+  const r = evaluar({ a: [2, 2, null], b: [2, 2, 2], c: [2, 2, 2], d: [2, 2, 2] });
+  assert.equal(r.bloques[0].puntaje, 6, 'dos «sí» y una «no aplica» equivalen a un bloque completo');
+  assert.equal(r.bloques[0].semaforo, 'verde');
+  assert.equal(r.total, 24);
+  assert.equal(r.completo, true);
+});
+
+test('un bloque sin preguntas aplicables queda «no evaluada», no suma y no se emite puntaje global', () => {
+  const r = evaluar({ a: [null, null, null], b: [2, 2, 2], c: [0, 0, 0], d: [2, 2, 2] });
+  const a = r.bloques.find((b) => b.id === 'a');
+  assert.equal(a.evaluada, false);
+  assert.equal(a.puntaje, null);
+  assert.equal(a.debil, false, 'lo no evaluado no cuenta como débil');
+  assert.equal(r.total, null);
+  assert.equal(r.completo, false);
+  assert.equal(r.plan, 'gestion', 'el plan se calcula con lo evaluado');
+});
+
+test('si todo es «No aplica» no hay plan ni acciones', () => {
+  const nulo = [null, null, null];
+  const r = evaluar({ a: nulo, b: nulo, c: nulo, d: nulo });
+  assert.equal(r.plan, null);
+  assert.deepEqual(r.acciones, []);
+});
