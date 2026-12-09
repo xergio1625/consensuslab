@@ -1,0 +1,150 @@
+---
+// Visión de ConsensusLab: por qué importa un plan de calidad que se cumple.
+import Base from '../plantillas/Base.astro';
+import DibujoEquipo from '../componentes/DibujoEquipo.astro';
+import { url } from '../lib/rutas';
+import { URL_REGISTRO } from '../lib/sitio';
+---
+
+<Base
+  titulo="Visión: un plan de calidad que se cumple en cada turno"
+  seccion="acerca"
+  descripcion="Por qué importa tener el plan de calidad dentro del laboratorio y no solo en un manual: una misma vara en cada turno, calidad según el riesgo, decisiones con respaldo e independencia de proveedores."
+>
+  <div class="velo-burdeo" aria-hidden="true"></div>
+  <DibujoEquipo equipo="acerca" arriba="24px" lado="izq" intensidad={0.3} />
+  <div class="contenedor">
+    <article class="prosa">
+      <h1>Un plan de calidad que se cumple en cada turno</h1>
+      <p>
+        ConsensusLab existe para que el plan de calidad de un laboratorio clínico deje de ser un documento y pase a ser lo
+        que realmente ocurre cada día, con decisiones basadas en evidencia y sin depender de ningún proveedor.
+      </p>
+
+      <h2>El problema no es el registro</h2>
+      <p>
+        Registrar el control de calidad ya no es lo difícil: los proveedores de controles ofrecen software para eso y lo
+        hacen bien. Lo difícil es más silencioso, porque no se nota como algo que falta:
+      </p>
+      <ul>
+        <li>
+          <strong>El plan vive en un papel y el trabajo en la cabeza de cada persona.</strong> Cada profesional aplica el
+          criterio que aprendió o el que le resulta más cómodo. Lo acordado no siempre llega al turno de la tarde.
+        </li>
+        <li>
+          <strong>Las compras y los proveedores se deciden sin evidencia comparable.</strong> Un mismo análisis puede
+          costar varias veces más en un laboratorio que en otro, sin que nadie pueda demostrar que lo más caro sea mejor.
+        </li>
+        <li>
+          <strong>Los datos están separados.</strong> Control interno, control externo, no conformidades, compras y equipos
+          viven en planillas distintas, y ninguna conoce el plan de calidad.
+        </li>
+        <li>
+          <strong>«Se hizo» no es lo mismo que «está bien».</strong> Un control registrado no asegura que se cumpla lo que
+          el laboratorio se propuso.
+        </li>
+      </ul>
+      <p>
+        El resultado son laboratorios que <em>tienen</em> un plan de calidad pero no pueden asegurar que <em>se cumple</em>,
+        y que llegan a una auditoría o a una acreditación reconstruyendo la evidencia a posteriori.
+      </p>
+
+      <h2>Por qué importa tener el plan adentro del laboratorio</h2>
+      <p>
+        El plan de calidad es la decisión más importante que un laboratorio toma sobre sí mismo: qué calidad se compromete
+        a entregar y qué hace para sostenerla. Controles, reglas, frecuencias, compras, mantenciones y capacitación son
+        consecuencia de esa decisión. Tenerlo dentro del trabajo diario, y no solo en un manual, significa:
+      </p>
+      <ol>
+        <li>
+          <strong>Una sola vara.</strong> El criterio se define una vez, con el equipo, y se aplica igual en cada turno.
+          No se trata de quitarle criterio al profesional, sino de darle uno claro, compartido y justificado.
+        </li>
+        <li>
+          <strong>Calidad proporcional al riesgo.</strong> No todos los exámenes necesitan lo mismo. Un plan por analito
+          pone el esfuerzo donde un error cuesta más.
+        </li>
+        <li>
+          <strong>Decisiones con respaldo.</strong> Cada regla, frecuencia o excepción tiene su motivo, quién la aprobó y
+          cuándo se revisa. Si se acepta un riesgo, queda escrito quién lo aceptó y con qué medida se compensa.
+        </li>
+        <li>
+          <strong>Lo administrativo trabaja para lo técnico.</strong> Lo que el plan exige debe poder planificarse y
+          comprarse, y no al revés.
+        </li>
+        <li>
+          <strong>Evidencia que se genera sola.</strong> Si el plan se cumple dentro de la herramienta, la evidencia para
+          una auditoría es un resultado del trabajo diario y no un proyecto aparte.
+        </li>
+      </ol>
+      <p>
+        El valor no está en el gráfico de Levey-Jennings, sino en que el gráfico responda a una pregunta que el laboratorio
+        ya se hizo y decidió.
+      </p>
+
+      <h2>Qué es ConsensusLab</h2>
+      <p>
+        Una plataforma independiente para llevar el plan de calidad a las decisiones de todos los días, con herramientas
+        estadísticas que explican su criterio en vez de esconderlo.
+      </p>
+      <ul>
+        <li>
+          <strong>Independencia.</strong> No vendemos controles, analizadores, equipos ni reactivos, y no cobramos
+          comisiones de proveedores. Es la condición para que las comparaciones sean creíbles.
+        </li>
+        <li>
+          <strong>Criterio a la vista.</strong> Cada cálculo dice qué método usa, de dónde viene y qué supuestos tiene.
+        </li>
+        <li>
+          <strong>El plan manda.</strong> La herramienta mide el cumplimiento contra el plan del laboratorio. Un análisis
+          sin plan se señala como «falta planificar» y no se esconde dentro de un porcentaje.
+        </li>
+        <li>
+          <strong>Para todo el equipo.</strong> Está pensado para los profesionales del laboratorio y quienes trabajan con
+          ellos, no como una exigencia desde arriba.
+        </li>
+        <li>
+          <strong>Sin datos de pacientes y con registros trazables.</strong> Nada se borra y cada corrección queda con
+          nombre y motivo.
+        </li>
+      </ul>
+
+      <h2>Cómo se ordena</h2>
+      <ul>
+        <li><a href={url('professional/')}><strong>ConsensusLab Professional</strong></a>: rondas de control externo del criterio profesional.</li>
+        <li><a href={url('essential/')}><strong>ConsensusLab Essential</strong></a>: la gestión del laboratorio.</li>
+        <li><a href={url('qc/')}><strong>ConsensusLab QC</strong></a>: control de calidad estadístico, con el plan por analito como punto de partida.</li>
+        <li><a href={url('accreditation/')}><strong>ConsensusLab Accreditation</strong></a>: evidencia para la acreditación (en preparación).</li>
+      </ul>
+
+      <h2>Hacia dónde vamos</h2>
+      <ul>
+        <li>Que el plan de calidad por analito, con su riesgo, sea lo que lea el panel de control diario.</li>
+        <li>Conectar el plan con el control externo, las no conformidades y la gestión del laboratorio.</li>
+        <li>Ser una referencia en control de calidad estadístico con criterio y en preparación para la acreditación.</li>
+      </ul>
+      <p>
+        Estas son líneas de trabajo, no promesas de fecha: lo que ya existe está descrito en las páginas de cada producto.
+      </p>
+
+      <h2>De dónde viene</h2>
+      <p>
+        El proyecto nace de un trabajo de magíster en gestión en salud que comparó el costo por determinación entre
+        laboratorios públicos. Las diferencias de precio por un mismo análisis eran grandes y no se explicaban por calidad,
+        sino por la forma de comprar y por quién administraba. De ahí la idea central: la calidad no se compra, se diseña,
+        se aplica y se demuestra, y para eso hacen falta datos comparables y un plan que se cumpla. Más sobre
+        <a href={url('acerca/')}>quién lo prepara</a>.
+      </p>
+
+      <p><a class="boton boton-primario" href={URL_REGISTRO}>Probar la app 15 días gratis</a></p>
+      <p>¿Primero quieres saber qué necesitas? <a href={url('diagnostico/')}>Haz el diagnóstico de tu laboratorio</a>.</p>
+
+      <div class="aviso aviso-info">
+        <p>
+          Las herramientas apoyan la gestión, pero no reemplazan la normativa vigente ni los procedimientos de tu
+          institución. Adáptalas a tu realidad antes de usarlas.
+        </p>
+      </div>
+    </article>
+  </div>
+</Base>
