@@ -1,6 +1,5 @@
 ---
 // Cabecera con logo, menú principal (plegable en celular) y botón de modo claro/oscuro.
-import Logo from './Logo.astro';
 import { getCollection } from 'astro:content';
 import { url } from '../lib/rutas';
 import { PROFESSIONAL_ABIERTO, URL_PROFESSIONAL_REGISTRO, URL_REGISTRO } from '../lib/sitio';
@@ -66,8 +65,7 @@ const cta = secciones_pro.includes(seccion ?? '')
 <header class="cabecera">
   <div class="contenedor cabecera-interior">
     <a class="marca" href={url()} aria-label="ConsensusLab, inicio">
-      <Logo />
-      <span>Consensus<span class="marca-lab">Lab</span></span>
+      <img class="marca-img" src={url('marca/consensuslab-logotipo-blanco.png')} alt="ConsensusLab" width="165" height="30" />
     </a>
 
     <nav class="nav-principal" aria-label="Navegación principal">
