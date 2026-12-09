@@ -135,7 +135,7 @@ const siglas = { excel: 'XLS', sheets: 'GS', word: 'DOC', pdf: 'PDF', formulario
               <h2>Pruébala</h2>
               <p>Usa la herramienta en línea 15 días gratis con los datos reales de tu laboratorio. Ingresas con tu correo (te llega un código), sin tarjeta; si contratas, sigues en la misma cuenta.</p>
               <p>
-                <a class="boton boton-primario boton-ancho" href={urlModulo(h.app_modulo)} target="_blank" rel="noopener">
+                <a class="boton boton-primario boton-ancho" href={urlModulo(h.app_modulo)} target="_blank" rel="noopener" data-evento="cta_prueba_gratis" data-destino={`herramienta-${herramienta.id}`}>
                   Probar 15 días gratis
                 </a>
               </p>

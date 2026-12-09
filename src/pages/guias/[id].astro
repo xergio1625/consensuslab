@@ -8,6 +8,7 @@ import { obtenerGuias } from '../../lib/datos';
 import { formatoFecha, migasLd, url } from '../../lib/rutas';
 import { URL_REGISTRO } from '../../lib/sitio';
 import { GUIAS_PAGO } from '../../lib/guias_pago';
+import { PUENTES_GUIAS } from '../../lib/puentes';
 
 export async function getStaticPaths() {
   const guias = await obtenerGuias();
@@ -33,6 +34,7 @@ const PLANILLA_DE: Record<string, string> = {
   'coeficiente-de-variacion-en-el-laboratorio': 'planilla-variacion-error-total',
   'comparacion-entre-pares-y-evaluacion-externa-de-la-calidad': 'planilla-variacion-error-total',
 };
+const puente = PUENTES_GUIAS[guia.id];
 const planilla = GUIAS_PAGO.find((p) => p.id === PLANILLA_DE[guia.id]);
 const registro = `${URL_REGISTRO}&utm_source=sitio&utm_medium=guia&utm_campaign=${guia.id.slice(0, 50)}`;
 // Preguntas frecuentes: si la guía tiene una sección «## Preguntas frecuentes» con párrafos «**¿Pregunta?** Respuesta.»,
@@ -124,6 +126,14 @@ const preguntas = [...seccionFaq.matchAll(/^\*\*(¿[^*]+\?)\*\*\s+(.+)$/gm)].map
         <aside class="caja siguiente-paso" aria-labelledby="siguiente-paso">
           <h2 id="siguiente-paso">Siguiente paso</h2>
           <p>Si quieres llevar esto a la práctica en tu laboratorio:</p>
+          {
+            puente && (
+              <p>
+                {puente.texto}{' '}
+                <a href={url(puente.enlace)} data-evento="cta_producto" data-destino={`${guia.id}>${puente.enlace}`}>{puente.boton}</a>.
+              </p>
+            )
+          }
           <ul class="lista-simple">
             <li>
               <a href={registro} data-evento="cta_prueba_gratis" data-destino={guia.id}>Prueba ConsensusLab 15 días gratis</a>

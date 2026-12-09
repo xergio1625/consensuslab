@@ -209,3 +209,75 @@ export const PUENTES: Partial<Record<IdCalculadora, Puente>> = {
     enlace: 'herramientas/inventario-y-lotes-de-reactivos/',
   },
 };
+
+// Puente de cada guía al producto: primer enlace del bloque «Siguiente paso» al final de la guía. La clave es el id de la guía
+// (nombre del .md). Solo se promete lo que la app ya hace (los mismos textos que los puentes de las calculadoras); las guías que
+// no figuran aquí conservan solo el cierre común (prueba gratis, planilla, novedades). `enlace`: ruta del sitio con barra final.
+export interface PuenteGuia {
+  texto: string;
+  boton: string;
+  enlace: string;
+}
+
+export const PUENTES_GUIAS: Record<string, PuenteGuia> = {
+  'reglas-de-westgard-cuales-usar-y-cuando': {
+    texto: 'ConsensusLab QC arma el gráfico de Levey-Jennings de cada analito y nivel con tus controles reales, aplica las reglas de Westgard y deja registrado qué se hizo cuando una regla se rompe.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'el-control-se-salio-que-hago': {
+    texto: 'Cuando una regla se rompe, ConsensusLab QC registra el desvío como no conformidad, con su alcance y su acción correctiva, y queda disponible para la auditoría.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'control-de-calidad-externo-sesgo-y-sdi': {
+    texto: 'En ConsensusLab QC cargas el resultado de tu control externo y el sesgo de cada analizador se calcula y se compara con tu error total permitido, junto con tus controles internos.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'comparacion-entre-pares-y-evaluacion-externa-de-la-calidad': {
+    texto: 'ConsensusLab QC reúne los resultados de tu control externo y de tus controles internos en un solo lugar, con el sesgo de cada analizador frente a tu error total permitido.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'error-total-permitido-como-elegirlo': {
+    texto: 'Una vez elegido el error total permitido, ConsensusLab QC lo usa para comparar cada mes el CV, el sesgo, el error total y la sigma de cada analizador con tus controles reales.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'coeficiente-de-variacion-en-el-laboratorio': {
+    texto: 'ConsensusLab QC calcula cada mes el CV, el sesgo, el error total y la sigma de cada analizador con tus controles reales, sin armar la cuenta analito por analito.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'plan-de-control-interno-de-calidad': {
+    texto: 'ConsensusLab QC compara el desempeño de cada analizador con tu plan de calidad y registra lo que se hizo cuando un control se sale.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'verificacion-de-metodos-precision-veracidad-comparacion': {
+    texto: 'Después de verificar un método hay que vigilarlo cada día. ConsensusLab QC arma el gráfico de Levey-Jennings de cada analito y nivel con tus controles y aplica las reglas de Westgard.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'verifica-un-metodo-sin-perder-una-semana': {
+    texto: 'Después de verificar un método hay que vigilarlo cada día. ConsensusLab QC arma el gráfico de Levey-Jennings de cada analito y nivel con tus controles y aplica las reglas de Westgard.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'amef-laboratorio-clinico-gestion-de-riesgos': {
+    texto: 'Una vez que sabes qué falla atender primero, hay que dejar registrado quién, cuándo y qué se hizo. ConsensusLab QC registra los desvíos del control como no conformidades con su acción correctiva.',
+    boton: 'Ver cómo funciona QC',
+    enlace: 'qc/',
+  },
+  'indicadores-de-calidad-del-laboratorio': {
+    texto: 'La herramienta de TAT lee la exportación del LIS, marca por examen y por área el porcentaje dentro de la meta con semáforo y lo lleva al informe mensual. Tus datos de pacientes no salen del computador.',
+    boton: 'Ver la herramienta de TAT',
+    enlace: 'herramientas/tiempos-de-respuesta-tat/',
+  },
+  'acreditacion-laboratorio-clinico-chile': {
+    texto: 'ConsensusLab Accreditation está en preparación: un solo lugar para ordenar la evidencia de cada característica antes de la visita. Puedes dejar tu correo en la lista de espera, sin costo ni compromiso.',
+    boton: 'Conocer Accreditation',
+    enlace: 'accreditation/',
+  },
+};

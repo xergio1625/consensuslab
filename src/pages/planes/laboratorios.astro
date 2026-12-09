@@ -115,8 +115,9 @@ const pagarEsencial = enlacePago('essential-base');
           día hábil. Los planes son anuales, con IVA incluido y pago contra factura electrónica.
         </p>
       <p>
-        <a class="boton boton-primario" href={URL_REGISTRO}>Probar gratis 15 días</a>
+        <a class="boton boton-primario" href={URL_REGISTRO} data-evento="cta_prueba_gratis" data-destino="planes-laboratorios">Probar gratis 15 días</a>
         <a class="boton boton-secundario" href="#cotizar" data-plan="gestion_qc">Pedir cotización</a>
+        <a class="boton boton-secundario" href={url('planes/propuesta/')} data-evento="propuesta_jefatura" data-destino="planes-laboratorios">Descargar propuesta para mi jefatura</a>
       </p>
       <div class="guia-planes">
         <h3>¿Qué quieres resolver primero?</h3>

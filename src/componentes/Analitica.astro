@@ -1,10 +1,22 @@
 ---
-// Medición del sitio: solo Cloudflare Web Analytics, sin cookies ni identificadores (por eso carga sin pedir consentimiento).
-// Google Analytics y el aviso de cookies se retiraron el 14-11-2026. El seguimiento de conversiones vive en la app:
-// visitas al registro con su origen y campaña, suscripciones (con la página), cotizaciones y pedidos.
-import { CF_BEACON_TOKEN } from '../lib/sitio';
+// Medición del sitio, sin cookies ni identificadores (por eso no pide consentimiento):
+// 1) Cloudflare Web Analytics: visitas agregadas.
+// 2) Clics en los enlaces que llevan `data-evento` (prueba gratis, planilla, producto, propuesta…): el navegador avisa a la propia app
+//    (POST /clic) solo el nombre del evento y la página/destino (`data-destino`). No se envía correo, IP, identificador ni cookie, y se
+//    respeta «No rastrear» (DNT) y Global Privacy Control. Se ve en la pestaña Uso del admin. Google Analytics se retiró el 14-11-2026.
+import { CF_BEACON_TOKEN, URL_APP } from '../lib/sitio';
 ---
 
 {CF_BEACON_TOKEN && (
   <script is:inline type="module" defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}></script>
 )}
+<script is:inline define:vars={{ destino: URL_APP + 'clic' }}>
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('[data-evento]') : null;
+    if (!a) return;
+    if (navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    try {
+      navigator.sendBeacon(destino, JSON.stringify({ e: a.getAttribute('data-evento'), d: a.getAttribute('data-destino') || '' }));
+    } catch (x) { /* la medición nunca debe afectar la página */ }
+  }, true);
+</script>

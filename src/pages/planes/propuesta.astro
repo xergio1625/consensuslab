@@ -1,0 +1,182 @@
+---
+// Propuesta imprimible para la jefatura: la persona elige el plan y la página arma un documento de una hoja que se imprime o se
+// guarda como PDF desde el navegador. Todo se calcula en el navegador: no se envía ni se guarda ningún dato. El único precio público
+// es el de Essential Base (decisión del 9-10-2026); en los demás planes la persona puede escribir el valor de su cotización.
+// El texto de los planes resume el de /planes/laboratorios/ (si cambia allá, actualizar aquí).
+import Base from '../../plantillas/Base.astro';
+import { migasLd, url } from '../../lib/rutas';
+import { CORREO_COTIZACION, PRECIO_ESSENTIAL_BASE, URL_REGISTRO } from '../../lib/sitio';
+
+const PLANES = {
+  esencial: {
+    nombre: 'Essential Base',
+    usuarios: 'Hasta 5 usuarios',
+    precio: PRECIO_ESSENTIAL_BASE.normal,
+    sirve: 'Ordenar los registros que sostienen el plan de calidad: qué toca hoy, temperaturas con alarma, entrega de turno, documentos vigentes e informe mensual para la dirección.',
+    incluye: ['Panel del día', 'Registro de temperaturas con alarma', 'Entrega de turno', 'Documentos vigentes', 'Recordatorios de vencimientos', 'Informe mensual automático'],
+  },
+  gestion: {
+    nombre: 'Essential Completo',
+    usuarios: 'Hasta 15 usuarios',
+    precio: '',
+    sirve: 'Que lo administrativo trabaje para lo técnico: equipos y su mantención, contingencia, derivaciones, inventario de reactivos, compras, recepción, proveedores y contratos.',
+    incluye: ['Todas las herramientas de gestión disponibles en la app', 'Equipos, mantención, contingencia y derivaciones', 'Inventario, compras, recepción, proveedores y contratos', 'Las nuevas herramientas que se publiquen'],
+  },
+  gestion_qc: {
+    nombre: 'ConsensusLab completo (Essential Completo + ConsensusLab QC)',
+    usuarios: 'Hasta 15 usuarios',
+    precio: '',
+    sirve: 'Decidir y ejecutar en un solo sistema: la gestión del laboratorio y el plan de calidad por analito, con las reglas de Westgard, el control externo, los estudios N20 y las no conformidades.',
+    incluye: ['Todo lo de Essential Completo', 'ConsensusLab QC: Westgard, Levey-Jennings y sigma', 'Plan de calidad, estudios N20 y control externo', 'No conformidades con análisis de causa'],
+  },
+  qc: {
+    nombre: 'ConsensusLab QC',
+    usuarios: 'Hasta 15 usuarios',
+    precio: '',
+    sirve: 'Que el plan de calidad analítico se cumpla igual en cada turno: plan por analito, reglas de Westgard, gráficos de Levey-Jennings, desempeño y sigma, control externo y no conformidades.',
+    incluye: ['Controles diarios con reglas de Westgard', 'Gráficos de Levey-Jennings', 'Desempeño, sigma y control externo', 'Plan de calidad por analito'],
+  },
+  institucional: {
+    nombre: 'Institucional (casa matriz o red de laboratorios)',
+    usuarios: 'Usuarios y sedes a convenir',
+    precio: '',
+    sirve: 'Redes y laboratorios con varias sedes o puntos de toma de muestra: una licencia por sede y condiciones de compra a convenir.',
+    incluye: ['Todos los módulos y ConsensusLab QC', 'Una licencia por sede', 'Condiciones y forma de compra a convenir'],
+  },
+};
+---
+
+<Base
+  titulo="Propuesta para tu jefatura"
+  seccion="planes-lab"
+  indexar={false}
+  descripcion="Arma una hoja imprimible con el plan de ConsensusLab que te interesa, para presentarla a tu jefatura o a quien autoriza la compra."
+  datos={migasLd(Astro.site, [['Planes', 'planes/'], ['Laboratorios', 'planes/laboratorios/'], ['Propuesta', 'planes/propuesta/']])}
+>
+  <div class="contenedor propuesta-pagina">
+    <nav class="migas sin-imprimir" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href={url('planes/laboratorios/')}>Planes para laboratorios</a></li>
+        <li aria-current="page">Propuesta para tu jefatura</li>
+      </ol>
+    </nav>
+
+    <section class="sin-imprimir" aria-labelledby="armar">
+      <h1 id="armar">Propuesta para tu jefatura</h1>
+      <p>
+        Elige el plan y obtén una hoja lista para imprimir o guardar como PDF. No se envía ni se guarda nada: todo se arma en tu navegador.
+      </p>
+      <div class="propuesta-form">
+        <label>Institución o laboratorio (opcional)
+          <input class="campo" id="p-inst" type="text" maxlength="90" autocomplete="off" />
+        </label>
+        <label>Plan
+          <select class="campo" id="p-plan">
+            {Object.entries(PLANES).map(([id, p]) => <option value={id}>{p.nombre}</option>)}
+          </select>
+        </label>
+        <label>Número de sedes o laboratorios
+          <input class="campo" id="p-sedes" type="number" min="1" max="200" value="1" />
+        </label>
+        <label id="p-valor-caja">Valor anual con IVA de tu cotización (opcional)
+          <input class="campo" id="p-valor" type="text" maxlength="30" placeholder="Ej.: $599.900" autocomplete="off" />
+        </label>
+        <p><button class="boton boton-primario" type="button" id="p-imprimir" data-evento="propuesta_imprimir" data-destino="propuesta">Imprimir o guardar como PDF</button></p>
+      </div>
+      <p class="texto-suave">¿Aún no tienes el valor de tu plan? <a href={url('planes/laboratorios/#cotizar')}>Pide la cotización</a>: la respondemos en un día hábil.</p>
+    </section>
+
+    <article class="propuesta-hoja" id="hoja" aria-label="Vista previa de la propuesta" data-planes={JSON.stringify(PLANES)}>
+      <header>
+        <p class="antetitulo">ConsensusLab · Propuesta para laboratorios clínicos</p>
+        <h2 id="h-titulo">Propuesta</h2>
+        <p class="texto-suave" id="h-fecha"></p>
+      </header>
+
+      <h3>Qué problema ordena</h3>
+      <p id="h-sirve"></p>
+
+      <h3>Qué incluye</h3>
+      <ul id="h-incluye"></ul>
+      <p id="h-usuarios" class="texto-suave"></p>
+
+      <h3>Valor</h3>
+      <p id="h-valor"></p>
+      <p class="texto-suave">Anual, con IVA incluido, salvo que tu cotización indique otra cosa. Vigencia de esta propuesta: 30 días desde la fecha indicada.</p>
+
+      <h3>Cómo se prueba y se paga</h3>
+      <ul>
+        <li>Prueba gratuita de 15 días con los datos reales del laboratorio, sin tarjeta. Si se contrata, se continúa en la misma cuenta.</li>
+        <li>Pago por transferencia con boleta electrónica; si se necesita factura a nombre de la institución, se emite con la cotización.</li>
+      </ul>
+
+      <h3>Qué es y qué no es</h3>
+      <ul>
+        <li>ConsensusLab complementa el sistema informático del laboratorio y sus registros; no reemplaza el LIS ni los programas de evaluación externa de la calidad.</li>
+        <li>No vende controles, analizadores, equipos ni reactivos: solo gestión.</li>
+        <li>Facilita ordenar la evidencia para auditorías y acreditación, pero no garantiza acreditación ni cumplimiento.</li>
+      </ul>
+
+      <h3>Beneficios esperados</h3>
+      <p>
+        Menos registros dispersos en planillas y papel, información del laboratorio disponible en un solo lugar y evidencia ordenada para las
+        auditorías. Son beneficios esperados que dependen de cómo se use la herramienta: no se garantizan ahorros.
+      </p>
+
+      <footer>
+        <p><strong>Probar ahora:</strong> {URL_REGISTRO.replace('?registro=1', '')} · <strong>Cotizar:</strong> {CORREO_COTIZACION} · <strong>Planes:</strong> consensuslab.cl/planes/laboratorios/</p>
+      </footer>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .propuesta-form { display: grid; gap: 14px; max-width: 560px; margin: 16px 0; }
+  .propuesta-form label { display: grid; gap: 4px; font-weight: 600; }
+  .propuesta-form label[hidden] { display: none; }
+  .propuesta-hoja {
+    max-width: 800px; margin: 28px auto 40px; padding: 28px 32px;
+    background: var(--c-panel); border: 1px solid var(--c-borde); border-radius: var(--radio); box-shadow: var(--sombra);
+  }
+  .propuesta-hoja h2 { margin: 0 0 4px; }
+  .propuesta-hoja h3 { margin: 20px 0 6px; font-size: 1.05rem; }
+  .propuesta-hoja ul { margin: 0 0 8px; padding-left: 20px; }
+  .propuesta-hoja footer { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--c-borde); font-size: .9rem; }
+  @media print {
+    :global(.cabecera), :global(.pie), :global(.boletin), :global(.barra-demo), :global(.franja-preventa), .sin-imprimir { display: none !important; }
+    .propuesta-hoja { border: 0; box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    .propuesta-hoja h3 { break-after: avoid; }
+  }
+</style>
+
+<script>
+  const hoja = document.getElementById('hoja') as HTMLElement;
+  const planes = JSON.parse(hoja.dataset.planes ?? '{}') as Record<string, { nombre: string; usuarios: string; precio: string; sirve: string; incluye: string[] }>;
+  const q = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const texto = (id: string, t: string) => ((document.getElementById(id) as HTMLElement).textContent = t);
+
+  function armar() {
+    const p = planes[q('p-plan').value];
+    const inst = q('p-inst').value.trim();
+    const sedes = Math.max(1, Math.min(200, Number(q('p-sedes').value) || 1));
+    const valor = q('p-valor').value.trim();
+    (document.getElementById('p-valor-caja') as HTMLElement).hidden = Boolean(p.precio);
+    texto('h-titulo', `${p.nombre}${inst ? ' · ' + inst : ''}`);
+    texto('h-fecha', 'Emitida el ' + new Date().toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' }));
+    texto('h-sirve', p.sirve);
+    const ul = document.getElementById('h-incluye') as HTMLElement;
+    ul.replaceChildren(...p.incluye.map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+    texto('h-usuarios', sedes > 1 ? `${p.usuarios}. Sedes o laboratorios considerados: ${sedes} (una licencia por sede).` : p.usuarios + '.');
+    texto(
+      'h-valor',
+      p.precio
+        ? `${p.precio} al año${sedes > 1 ? ' por sede; el valor para varias sedes se confirma en la cotización' : ''}.`
+        : valor
+        ? `${valor} al año (según cotización).`
+        : 'Se confirma en la cotización. Pídela en consensuslab.cl/planes/laboratorios/ y la respondemos en un día hábil.',
+    );
+  }
+  ['p-inst', 'p-plan', 'p-sedes', 'p-valor'].forEach((id) => q(id).addEventListener('input', armar));
+  q('p-imprimir').addEventListener('click', () => window.print());
+  armar();
+</script>
