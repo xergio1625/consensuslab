@@ -97,7 +97,7 @@ const pagarEsencial = enlacePago('essential-base');
         calidad al mesón. Cada plan incluye hasta 5 cuentas de Professional para tu equipo.
       </p>
       <div class="acciones-portada">
-        <a class="boton boton-dorado" href={URL_REGISTRO}>Probar gratis 15 días</a>
+        <a class="boton boton-destacado" href={URL_REGISTRO}>Probar gratis 15 días</a>
         <a class="boton boton-secundario boton-claro" href="#cotizar" data-plan="gestion_qc">Pedir cotización</a>
       </div>
       <p class="nota-portada">
@@ -156,7 +156,7 @@ const pagarEsencial = enlacePago('essential-base');
               </ul>
               <a class="boton boton-primario boton-ancho" href={URL_REGISTRO}>Probar 15 días gratis</a>
               {p.id === 'esencial' && pagarEsencial && (
-                <a class="boton boton-dorado boton-ancho" href={pagarEsencial} rel="noopener" data-evento="pagar_plan" data-destino="essential-base">Pagar en línea · {p.precio?.normal}</a>
+                <a class="boton boton-destacado boton-ancho" href={pagarEsencial} rel="noopener" data-evento="pagar_plan" data-destino="essential-base">Pagar en línea · {p.precio?.normal}</a>
               )}
               <a class="boton boton-secundario boton-ancho" href="#cotizar" data-plan={p.id}>Pedir cotización</a>
               {p.id === 'esencial' && pagarEsencial && (
