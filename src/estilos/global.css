@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    ConsensusLab — estilos globales
-   Paleta de la marca Consensus (burdeos + rosa del logotipo), con modo claro y oscuro.
+   Paleta de la marca Consensus (burdeos + ámbar suave), con modo claro y oscuro.
    Los colores se definen una sola vez como variables (tokens).
    ═══════════════════════════════════════════════════════════════ */
 
@@ -9,8 +9,7 @@
   --marca-burdeo: #870A2B;
   --marca-burdeo-h: #A31238;
   --marca-burdeo-o: #4C0716;
-  --marca-acento: #C27580; /* rosa del logotipo: líneas y textos sobre fondos oscuros */
-  --marca-crema: #FDF9F5;
+  --marca-acento: #E2B176; /* ámbar suave: botones, líneas y textos sobre fondos oscuros */
 
   /* Modo claro */
   --c-fondo: #F7F3F5;
@@ -68,8 +67,8 @@
     --c-boton: #A31238;
     --c-boton-h: #A4264D;
     --c-boton-texto: #FFFFFF;
-    --c-acento-texto: #E3A3AE;
-    --c-foco: #E3A3AE;
+    --c-acento-texto: #E2B176;
+    --c-foco: #E2B176;
     --c-ok: #8FD694;
     --c-ok-fondo: #1C2E1E;
     --c-prep: #F0C274;
@@ -97,8 +96,8 @@
   --c-boton: #A31238;
   --c-boton-h: #A4264D;
   --c-boton-texto: #FFFFFF;
-  --c-acento-texto: #E3A3AE;
-  --c-foco: #E3A3AE;
+  --c-acento-texto: #E2B176;
+  --c-foco: #E2B176;
   --c-ok: #8FD694;
   --c-ok-fondo: #1C2E1E;
   --c-prep: #F0C274;
@@ -239,10 +238,10 @@ img, svg { max-width: 100%; }
 
 .buscador-portada { display: flex; gap: 8px; max-width: 560px; }
 .buscador-portada input { flex: 1; min-width: 0; }
-.buscador-portada .boton { flex: none; background: var(--marca-crema); color: #4C0716; }
-.buscador-portada .boton:hover { background: #F1E8EC; color: #4C0716; }
-.boton-destacado { background: var(--marca-crema); color: #4C0716; box-shadow: inset 0 0 0 2px var(--marca-burdeo); }
-.boton-destacado:hover { background: #F1E8EC; color: #4C0716; }
+.buscador-portada .boton { flex: none; background: var(--marca-acento); color: #2A0510; }
+.buscador-portada .boton:hover { background: #EBC595; color: #2A0510; }
+.boton-destacado { background: var(--marca-acento); color: #2A0510; }
+.boton-destacado:hover { background: #EBC595; color: #2A0510; }
 .acciones-portada { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .enlace-portada { color: #F1E3E9; font-weight: 600; }
 .enlace-portada:hover { color: #fff; }
@@ -398,8 +397,8 @@ img, svg { max-width: 100%; }
 @media (min-width: 760px) { .franja-qc { grid-template-columns: 1fr auto; } }
 .franja-qc h2 { margin-bottom: 8px; }
 .franja-qc p { margin: 0; color: #E3D2D8; max-width: 62ch; }
-.franja-qc .boton { background: var(--marca-crema); color: #4C0716; }
-.franja-qc .boton:hover { background: #F1E8EC; color: #4C0716; }
+.franja-qc .boton { background: var(--marca-acento); color: #2A0510; }
+.franja-qc .boton:hover { background: #EBC595; color: #2A0510; }
 
 .prosa { max-width: 72ch; padding: 32px 0 56px; }
 .prosa h2 { margin-top: 1.5em; }
@@ -453,7 +452,7 @@ img, svg { max-width: 100%; }
 }
 .portada-fondo::before {
   top: -30vmax; right: -12vmax;
-  background: radial-gradient(circle, rgba(194, 117, 128, .55), transparent 65%);
+  background: radial-gradient(circle, rgba(226, 177, 118, .55), transparent 65%);
   animation: deriva 18s var(--ease-in-out) infinite alternate;
 }
 .portada-fondo::after {
@@ -493,7 +492,7 @@ img, svg { max-width: 100%; }
 .m-rech { fill: #F6D5DA; } .m-adv { fill: #FBEBC8; }
 .m-media { stroke: #A31238; stroke-width: 1; stroke-dasharray: 4 4; }
 .m-linea { fill: none; stroke: #870A2B; stroke-width: 2; stroke-dasharray: 1; animation: dibujar 2.2s var(--ease-in-out) .5s backwards; }
-.m-ok { fill: #870A2B; } .m-adv-p { fill: #C9A96E; stroke: #2A0510; } .m-rech-p { fill: #B3261E; stroke: #2A0510; }
+.m-ok { fill: #870A2B; } .m-adv-p { fill: #E2B176; stroke: #2A0510; } .m-rech-p { fill: #B3261E; stroke: #2A0510; }
 .m-ok, .m-adv-p, .m-rech-p { animation: aparecer var(--dur-3) 1.8s backwards; }
 
 .cifras { background: var(--c-panel-alt); border-bottom: 1px solid var(--c-borde); }
@@ -541,7 +540,7 @@ img, svg { max-width: 100%; }
 .video figcaption { margin-top: 8px; font-size: .9rem; color: var(--c-texto-suave); }
 .video-icono {
   position: relative; display: inline-block; width: 64px; height: 64px; border-radius: 50%;
-  background: var(--marca-crema); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform var(--dur-2) var(--ease-out);
+  background: var(--marca-acento); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); transition: transform var(--dur-2) var(--ease-out);
 }
 .video-icono::after {
   content: ""; position: absolute; left: 26px; top: 20px; border-style: solid; border-width: 12px 0 12px 19px;
@@ -556,7 +555,7 @@ img, svg { max-width: 100%; }
 .video-vacio { max-width: 640px; }
 .video-vacio .video-marco {
   display: grid; place-content: center; justify-items: center; gap: 2px; text-align: center; padding: 16px;
-  color: #E3D2D8; border: 1px dashed rgba(194, 117, 128, .6);
+  color: #E3D2D8; border: 1px dashed rgba(226, 177, 118, .6);
   background: linear-gradient(150deg, var(--marca-burdeo-o), #2A0510);
 }
 .video-vacio .video-icono { opacity: .7; margin-bottom: 10px; }
@@ -645,7 +644,7 @@ img, svg { max-width: 100%; }
 .reveal.is-in .antetitulo::before { animation: barra .8s var(--ease-out) .3s backwards; }
 @keyframes barra { from { width: 0; margin-right: 0; } }
 
-/* Las dos puertas de la portada: elevación al pasar el puntero y un halo rosa muy lento en la destacada */
+/* Las dos puertas de la portada: elevación al pasar el puntero y un halo ámbar muy lento en la destacada */
 .puerta { transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out), border-color var(--dur-2); }
 @media (hover: hover) {
   .puerta:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, .2), 0 16px 36px rgba(0, 0, 0, .32); }
@@ -653,11 +652,11 @@ img, svg { max-width: 100%; }
 }
 .puerta-destacada::after {
   content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radio) + 2px); pointer-events: none;
-  box-shadow: 0 0 26px 3px rgba(194, 117, 128, .45); opacity: 0; animation: halo 5s ease-in-out 2.4s infinite;
+  box-shadow: 0 0 26px 3px rgba(226, 177, 118, .45); opacity: 0; animation: halo 5s ease-in-out 2.4s infinite;
 }
 @keyframes halo { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
-/* Tarjetas: filo rosa que se traza al pasar el puntero o enfocar */
+/* Tarjetas: filo ámbar que se traza al pasar el puntero o enfocar */
 .tarjeta::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; border-radius: var(--radio) var(--radio) 0 0; pointer-events: none;
   background: linear-gradient(90deg, var(--marca-acento), var(--c-boton-h)); transform: scaleX(0); transform-origin: left;
@@ -672,7 +671,7 @@ img, svg { max-width: 100%; }
   .seccion-cabeza > a:hover { transform: translateX(3px); }
 }
 
-/* Navegación: subrayado rosa que crece desde la izquierda */
+/* Navegación: subrayado ámbar que crece desde la izquierda */
 .nav-lista > li > a { position: relative; }
 .nav-lista > li > a::after {
   content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--marca-acento);
@@ -681,15 +680,15 @@ img, svg { max-width: 100%; }
 .nav-lista > li > a:hover::after { transform: scaleX(1); }
 .nav-lista > li > a[aria-current="page"]::after { display: none; }
 
-/* Hilo rosa de avance en artículos y textos largos */
+/* Hilo ámbar de avance en artículos y textos largos */
 .hilo-avance {
   position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 400; pointer-events: none;
-  background: linear-gradient(90deg, var(--marca-acento), #E3A3AE); transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, var(--marca-acento), #E2B176); transform: scaleX(0); transform-origin: left;
 }
 
 /* Botón principal sobre fondos burdeo (portadas) */
-.portada .boton-primario { background: var(--marca-crema); color: #4C0716; }
-.portada .boton-primario:hover { background: #F1E8EC; color: #4C0716; }
+.portada .boton-primario { background: var(--marca-acento); color: #2A0510; }
+.portada .boton-primario:hover { background: #EBC595; color: #2A0510; }
 
 /* Prompts de IA */
 .intro-prompts { max-width: 70ch; font-size: 1.05rem; }
@@ -770,7 +769,7 @@ img, svg { max-width: 100%; }
 .plan-destacado { border: 2px solid var(--c-acento-texto); }
 .plan-cinta {
   position: absolute; top: -12px; left: 16px; padding: 2px 10px; border-radius: 999px;
-  background: var(--marca-burdeo); color: #fff; font-size: .78rem; font-weight: 700;
+  background: var(--marca-acento); color: #2A0510; font-size: .78rem; font-weight: 700;
 }
 .plan-para { margin: 0; color: var(--c-texto-suave); font-size: .95rem; }
 .plan-usuarios { margin: 0; font-weight: 650; font-size: .92rem; }
@@ -786,7 +785,7 @@ img, svg { max-width: 100%; }
 .estado-cotizacion.estado-error { background: var(--c-error-fondo); color: var(--c-error); }
 
 /* ─── Franja de la preventa ─── */
-.franja-preventa { background: var(--marca-burdeo); color: #fff; font-size: .92rem; }
+.franja-preventa { background: var(--marca-acento); color: #2A0510; font-size: .92rem; }
 .franja-preventa[hidden] { display: none; }
 .franja-preventa-interior { display: flex; align-items: center; gap: 12px 16px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
 .franja-preventa p { margin: 0; flex: 1 1 260px; }
@@ -1134,7 +1133,7 @@ img, svg { max-width: 100%; }
   background: var(--c-panel); color: var(--c-texto); border: 1px solid var(--c-borde); box-shadow: var(--sombra);
 }
 .puerta-destacada { border-color: var(--c-acento-texto); box-shadow: 0 0 0 2px var(--c-acento-texto), var(--sombra-h); }
-/* Las puertas viven dentro de .portada (que pinta los antetítulos en rosa claro, pensado para fondo burdeo): aquí el fondo es el panel. */
+/* Las puertas viven dentro de .portada (que pinta los antetítulos en ámbar claro, pensado para fondo burdeo): aquí el fondo es el panel. */
 .puerta .antetitulo { margin: 0; }
 .portada .puerta .antetitulo { color: var(--c-acento-texto); }
 .puerta h2 { margin: 0; font-size: 1.4rem; line-height: 1.2; }
@@ -1328,6 +1327,7 @@ main:has(> .dibujo-equipo), main:has(> .velo-burdeo) { position: relative; overf
 .velo-burdeo { position: absolute; inset: 0; z-index: -1; pointer-events: none; --tono: rgba(109, 15, 43, .13); background: linear-gradient(90deg, var(--tono) 0%, color-mix(in srgb, var(--tono) 40%, transparent) 38%, transparent 72%); -webkit-mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 88%, transparent 100%); }
 :root[data-theme="dark"] .velo-burdeo { --tono: rgba(138, 26, 60, .3); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .velo-burdeo { --tono: rgba(138, 26, 60, .3); } }
+
 
 /* ── Informe imprimible de las calculadoras (resultado + atribución) ─────────────────────────── */
 .solo-impresion { display: none; }
