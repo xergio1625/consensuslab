@@ -81,7 +81,7 @@ export const CORREO_COTIZACION = CORREO_CONTACTO;
 export const VIGENCIA_LEGAL = '11 de octubre de 2026';
 
 /** Fecha de la versión vigente de la política de privacidad (Google Analytics con consentimiento, Cloudflare Web Analytics sin cookies, formulario de cotización, suscripción a novedades y avisos por WhatsApp futuros). */
-export const VIGENCIA_PRIVACIDAD = '9 de diciembre de 2026';
+export const VIGENCIA_PRIVACIDAD = '10 de diciembre de 2026';
 
 /** Essential Base: único plan de laboratorio con precio público (los demás se cotizan). Anual, IVA incluido. */
 export const PRECIO_ESSENTIAL_BASE = { normal: '$199.900' };

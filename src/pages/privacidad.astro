@@ -56,7 +56,10 @@ const correo = `mailto:${CORREO_CONTACTO}`;
             sitio guarda ese origen en tu navegador mientras dura la visita y lo envía junto con tu solicitud (cotización,
             suscripción o diagnóstico) para saber qué enlace funcionó. No incluye datos personales. Además, cuando entras al
             enlace de crear cuenta de la app, la app cuenta esa visita de forma anónima, con el origen y la campaña, sin tu
-            correo ni tu dirección IP.
+            correo ni tu dirección IP. Si luego creas una cuenta o pides una cotización en esa misma visita, el origen y la
+            campaña quedan guardados junto a esa cuenta o solicitud (ver «Campaña de origen» en la sección de la app).
+            Es un texto como «linkedin / guía de coeficiente de variación»: no es un identificador tuyo, no usa cookies ni huellas
+            del navegador y no se envía a servicios externos.
           </li>
           <li>
             Además, el sitio guarda en tu propio navegador tus preferencias de tema claro u oscuro y de reducir animaciones.
@@ -112,6 +115,24 @@ const correo = `mailto:${CORREO_CONTACTO}`;
             </td>
           </tr>
           <tr><td>Bitácora de seguridad</td><td>Registrar ingresos, intentos fallidos y cambios de cuenta para detectar abusos.</td></tr>
+          <tr>
+            <td>Campaña de origen (solo si llegaste con un enlace con <code>utm_</code>)</td>
+            <td>
+              Saber qué guía, publicación o enlace trajo una cuenta, una cotización o una contratación, para mejorar lo que
+              publicamos. Se guarda solo el texto del enlace (fuente, medio y campaña) junto con tu cuenta o tu solicitud; mientras
+              navegas se mantiene en la pestaña de tu navegador y se borra al cerrarla. No usamos cookies de seguimiento, huellas del
+              navegador ni servicios externos para esto, y el dato no se comparte con terceros. Si eliminas tu cuenta, deja de estar
+              ligado a tu nombre y tu correo.
+            </td>
+          </tr>
+          <tr>
+            <td>Uso de las herramientas</td>
+            <td>
+              Saber qué herramientas se usan de verdad: guardamos qué herramienta abriste, si la abriste tú o la app, y cuándo
+              registraste datos (no el contenido de lo que registras). Lo usamos de forma agregada para mejorar el servicio y para
+              acompañar tu prueba.
+            </td>
+          </tr>
           <tr>
             <td>Aceptación de términos y de correos informativos</td>
             <td>Dejar constancia de la fecha en que aceptaste los términos y, si lo hiciste, los correos informativos.</td>
@@ -204,7 +225,9 @@ const correo = `mailto:${CORREO_CONTACTO}`;
       <h3>Seguimiento comercial</h3>
       <p>
         Las solicitudes de cotización, las de ConsensusLab QC y el uso de la prueba gratuita (cuándo ingresas y qué herramientas usas) los seguimos en nuestra propia base de
-        datos, en Chile. No usamos sistemas externos de gestión de clientes (CRM).
+        datos, en Chile. No usamos sistemas externos de gestión de clientes (CRM). Para evaluar nuestras campañas
+        relacionamos, por tu correo y solo dentro de nuestra base, la campaña de origen con los pasos posteriores de tu cuenta
+        (prueba, cotización y pago); las cifras que revisamos se muestran agrupadas.
       </p>
       <h3>Avisos por WhatsApp (próximamente)</h3>
       <p>

@@ -72,6 +72,7 @@ const imagen = new URL(url(Astro.props.imagen ?? 'og-sitio.png'), Astro.site);
         var q = new URLSearchParams(location.search);
         if (q.get('utm_source')) {
           sessionStorage.setItem('origen', (q.get('utm_source') + '/' + (q.get('utm_medium') || '')).replace(/[^a-z0-9_\/-]/gi, '').slice(0, 60));
+          sessionStorage.setItem('campania', (q.get('utm_campaign') || '').replace(/[^a-z0-9_\/.-]/gi, '').slice(0, 60));
         }
       } catch (e) {}
       // Aplica el tema guardado antes de pintar la página, para evitar parpadeos.
